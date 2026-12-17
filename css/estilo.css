@@ -161,3 +161,4 @@ body{font-family:"Segoe UI",system-ui,-apple-system,sans-serif;color:var(--tinta
   .papel.con-es .col-de{overflow:auto;padding-right:6px}
   .papel.con-es .es-t{margin-top:0;overflow:auto;max-height:calc(90vh - 50px)}
 }
+.papel .n{display:none}
