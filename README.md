@@ -23,3 +23,6 @@ Se recuerda la sección, las palabras encontradas, las letras colocadas, las pis
 
 ## Übersetzung · Traducción (calendario)
 Cada historia del Adventskalender tiene un botón "🌐 Übersetzung · Traducción" que abre al lado la versión en español, una tabla de verbos (`js/adviento_gram.js`) y las notas de gramática principales. Se recuerda al recargar.
+
+## Tradiciones (opciones 4 y 5 + velas)
+Menú con 4 velas de Adviento animadas (kerze1–4: Adventskranz, Nikolaus/Krampus, Christkind, Weihnachtsmärkte) y las opciones 4 Heiligabend y 5 Silvester & Neujahr. Cada una: dibujo SVG detallado (js/ilus1.js, ilus2.js), texto en alemán y botones de traducción, gramática y vocabulario (js/temas_datos.js, js/tema.js). Al abrir una puerta del calendario suena un chirrido y campanitas.

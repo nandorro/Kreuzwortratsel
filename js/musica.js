@@ -181,5 +181,28 @@ const Musica = (() => {
     } catch (_) { /* sin audio */ }
   }
 
-  return { clic, victoria, campanilla, armar, PISTAS, karaoke, karaokeEmpezar, karaokeAhora, karaokeParar };
+  // Abrir una puerta del calendario: chirrido de madera + destello de campanitas (cerrada: golpe seco)
+  function puerta(abierta) {
+    if (!efectosOn()) return;
+    try {
+      preparar(); if (ctx.resume) ctx.resume();
+      const t = ctx.currentTime + 0.02, g = ctx.createGain(); g.gain.value = 0.55; g.connect(ctx.destination);
+      if (!abierta) {
+        [0, 0.13].forEach((dt) => { const o = ctx.createOscillator(), v = ctx.createGain(); o.type = "sine"; o.frequency.setValueAtTime(150, t + dt); o.frequency.exponentialRampToValueAtTime(60, t + dt + 0.12);
+          v.gain.setValueAtTime(0.0001, t + dt); v.gain.exponentialRampToValueAtTime(0.7, t + dt + 0.01); v.gain.exponentialRampToValueAtTime(0.0001, t + dt + 0.16); o.connect(v); v.connect(g); o.start(t + dt); o.stop(t + dt + 0.2); });
+        return;
+      }
+      const o = ctx.createOscillator(), f = ctx.createBiquadFilter(), v = ctx.createGain(), lfo = ctx.createOscillator(), lg = ctx.createGain();
+      o.type = "sawtooth"; o.frequency.setValueAtTime(95, t); o.frequency.linearRampToValueAtTime(190, t + 0.5);
+      lfo.frequency.value = 38; lg.gain.value = 14; lfo.connect(lg); lg.connect(o.frequency);
+      f.type = "bandpass"; f.frequency.setValueAtTime(700, t); f.frequency.linearRampToValueAtTime(1400, t + 0.5); f.Q.value = 5;
+      v.gain.setValueAtTime(0.0001, t); v.gain.exponentialRampToValueAtTime(0.22, t + 0.06); v.gain.exponentialRampToValueAtTime(0.0001, t + 0.55);
+      o.connect(f); f.connect(v); v.connect(g); o.start(t); lfo.start(t); o.stop(t + 0.6); lfo.stop(t + 0.6);
+      [1318.5, 1568, 2093, 2637].forEach((fr, k) => { const tt = t + 0.5 + k * 0.08;
+        [[1, 0.4], [2.76, 0.12]].forEach(([m, a]) => { const oo = ctx.createOscillator(), vv = ctx.createGain(); oo.type = "sine"; oo.frequency.value = fr * m;
+          vv.gain.setValueAtTime(0.0001, tt); vv.gain.exponentialRampToValueAtTime(a, tt + 0.01); vv.gain.exponentialRampToValueAtTime(0.0001, tt + 0.9); oo.connect(vv); vv.connect(g); oo.start(tt); oo.stop(tt + 1); }); });
+    } catch (_) { /* sin audio */ }
+  }
+
+  return { puerta, clic, victoria, campanilla, armar, PISTAS, karaoke, karaokeEmpezar, karaokeAhora, karaokeParar };
 })();

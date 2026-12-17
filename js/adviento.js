@@ -75,7 +75,7 @@ const Adviento = (() => {
       }
     }
     if (hechas.size === 24) el.querySelector("#fin-cal").hidden = false;
-    el.querySelectorAll(".puerta").forEach((b) => b.onclick = () => abrir(+b.dataset.d));
+    el.querySelectorAll(".puerta").forEach((b) => b.onclick = () => { Musica.puerta(llegado(+b.dataset.d)); abrir(+b.dataset.d); });
     const ultima = +localStorage.getItem("kw_puerta"); // tras refrescar, se vuelve a la puerta que estaba abierta
     if (ultima && llegado(ultima)) abrir(ultima);
   }

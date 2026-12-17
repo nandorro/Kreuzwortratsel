@@ -191,3 +191,34 @@ body{font-family:"Segoe UI",system-ui,-apple-system,sans-serif;color:var(--tinta
 
 .musica.sonido{top:calc(60px + env(safe-area-inset-top))}
 .btn.reset{background:#fff2;color:#fff;border:2px solid #fff6}
+
+/* ---- velas de Adviento del menú */
+.velas{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px 18px;max-width:340px;margin:6px auto 0}
+.vela-b{display:flex;flex-direction:column;align-items:center;text-decoration:none;color:#fff;text-align:center;padding:2px 0 6px;border-radius:16px;transition:transform .15s}
+.vela-b:hover,.vela-b:active{transform:translateY(-4px)}
+.vela-b svg{width:min(34vw,120px);height:auto;overflow:visible;filter:drop-shadow(0 6px 10px #0008)}
+.vela-b b{color:var(--oro);font-family:Georgia,serif;font-size:1rem}.vela-b small{opacity:.9;font-size:.82rem}
+.llama-v{transform-box:fill-box;transform-origin:50% 100%;animation:parpadeo 1.3s ease-in-out infinite;animation-delay:var(--d,0s)}
+.vela-b .halo{animation:resp 2.4s ease-in-out infinite;animation-delay:var(--d,0s)}
+@keyframes parpadeo{0%,100%{transform:scale(1,1) skewX(0)}20%{transform:scale(.94,1.06) skewX(3deg)}45%{transform:scale(1.05,.95) skewX(-3deg)}70%{transform:scale(.97,1.04) skewX(2deg)}}
+@keyframes resp{0%,100%{opacity:.8}50%{opacity:.5}}
+.velas-t{text-align:center;color:#fff;opacity:.85;font-size:.88rem;margin:2px 0 4px}
+.llama{transform-box:fill-box;transform-origin:50% 100%;animation:parpadeo 1.3s ease-in-out infinite}
+/* ---- páginas de tradiciones */
+.ilus{margin:0 0 12px;border-radius:16px;overflow:hidden;border:3px solid var(--oro);box-shadow:0 10px 30px #0008;background:#000}
+.ilus svg{display:block;width:100%;height:auto}
+.tema{border-radius:14px;padding:18px 18px 16px;color:#fff;border:3px solid var(--oro);box-shadow:0 12px 30px #0006}
+.tema.verde{background:#2a8a52}.tema.rojo{background:#b3202a}
+.tema p{line-height:1.55;font-size:1.05rem;margin:.55em 0}
+.t-lado{display:flex;flex-direction:column;gap:12px;margin-top:14px}
+.t-lado .panel-t{background:#fff8ea;color:#000;border-radius:10px;padding:10px 14px;font-size:.98rem;text-align:left}
+.t-lado .panel-t[hidden]{display:none}
+.panel-t h4{margin:.4em 0 .5em;color:#0f4d2e;font-family:Georgia,serif}
+.panel-t p{color:#000;font-size:1rem}.panel-t ul{margin:.3em 0;padding-left:1.2em}.panel-t li{margin:.45em 0;line-height:1.45;color:#000}
+.panel-t .nota{font-size:.85rem;color:#444}
+.t-botones{margin-top:14px}.t-botones .btn{flex:1 1 auto}
+.velas-mini{letter-spacing:2px}
+@media (min-width:900px){.tema{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:22px;align-items:start}.t-lado{margin-top:0}}
+.velas-mini{display:inline-flex;gap:4px;vertical-align:middle;margin:0 4px}
+.velas-mini .pt{width:9px;height:15px;border-radius:2px;background:#ffffff40;display:inline-block;position:relative}
+.velas-mini .pt.on{background:#fffaf0}.velas-mini .pt.on::before{content:"";position:absolute;left:1px;top:-7px;width:7px;height:8px;border-radius:50% 50% 50% 50%/60% 60% 40% 40%;background:#ffb347;box-shadow:0 0 6px #ffb347}
