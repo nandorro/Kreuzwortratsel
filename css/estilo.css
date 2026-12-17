@@ -245,3 +245,10 @@ body{font-family:"Segoe UI",system-ui,-apple-system,sans-serif;color:var(--tinta
 @media (max-height:700px){.en-menu .vela-b svg{width:clamp(40px,min(12vw,9vh),70px)}.en-menu .vela-b small{display:none}
  .opciones{gap:4px}.opciones .tarjeta{padding:4px 10px;gap:9px}.opciones .tarjeta .ico{font-size:1.35rem}.opciones .tarjeta b{font-size:.9rem}
  .opciones .tarjeta .de{font-size:.76rem}.opciones .tarjeta .es{font-size:.64rem}.en-menu .portada p{display:none}.en-menu .pie small{display:none}}
+/* karaoke: árbol enchufado y botón de los árboles antiguos */
+.arbol:not(.encendido) .luz{opacity:.16}.arbol:not(.encendido) #estrella{filter:brightness(.55)}
+.arbol.encendido .luz{opacity:.75}
+.arbol{transition:filter .4s}.arbol.encendido{filter:drop-shadow(0 0 14px #ffd27a66)}
+.btn.viejo{border:2px dashed #fff6;background:#0003;color:#ffffffb0}
+.btn.viejo.abierto{background:linear-gradient(135deg,#fff8ea,#ffe0a0);color:#5a0e14;border:2px solid var(--oro);animation:th-in .7s cubic-bezier(.2,1.4,.4,1)}
+.btn.viejo:disabled{cursor:not-allowed}

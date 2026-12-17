@@ -9,7 +9,7 @@ const Tema = (() => {
     const figuras = T.figuras ? `<h4>🔮 Bleigießen · Deutung der Figuren</h4><div class="tabla-v"><table><thead><tr><th>Figur</th><th>Bedeutung</th></tr></thead><tbody>${
       T.figuras.map((r) => `<tr><td><b>${r[0]}</b></td><td>${r[1]}</td></tr>`).join("")}</tbody></table></div><p class="nota">Las interpretaciones varían un poco según la fuente y la región; es un juego.</p>` : "";
     el.innerHTML = `
-      <div class="barra"><button class="atras" id="atras">← Menü</button><h2>${T.titulo}</h2></div>
+      <div class="barra"><button class="atras" id="atras">${T.volver ? "← Karaoke" : "← Menü"}</button><h2>${T.titulo}</h2></div>
       <p class="instr">${T.sub}${T.vela ? ` · <span class="velas-mini" aria-label="${T.vela}. Advent">${[1, 2, 3, 4].map((n) => `<i class="pt${n <= T.vela ? " on" : ""}"></i>`).join("")}</span> ${T.vela}. Advent` : ""}</p>
       <figure class="ilus">${window.ILUS[T.dibujo]()}</figure>
       <div class="tema ${T.color === "verde" ? "verde" : "rojo"}">
@@ -25,7 +25,7 @@ const Tema = (() => {
             T.vocab.map((r) => `<tr><td><b>${r[0]}</b></td><td>${r[1]}</td></tr>`).join("")}</tbody></table></div>${figuras}</aside>
         </div>
       </div>`;
-    el.querySelector("#atras").onclick = () => { location.hash = "#/"; };
+    el.querySelector("#atras").onclick = () => { location.hash = "#/" + (T.volver || ""); };
     ["tr", "gr", "vo"].forEach((k, i) => {
       const b = el.querySelector("#t-" + k), p = el.querySelector("#p-" + k);
       const poner = (si) => { p.hidden = !si; b.classList.toggle("activo", si); };

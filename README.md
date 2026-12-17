@@ -26,3 +26,6 @@ Cada historia del Adventskalender tiene un botón "🌐 Übersetzung · Traducci
 
 ## Tradiciones (opciones 4 y 5 + velas)
 Menú con 4 velas de Adviento animadas (kerze1–4: Adventskranz, Nikolaus/Krampus, Christkind, Weihnachtsmärkte) y las opciones 4 Heiligabend y 5 Silvester & Neujahr. Cada una: dibujo SVG detallado (js/ilus1.js, ilus2.js), texto en alemán y botones de traducción, gramática y vocabulario (js/temas_datos.js, js/tema.js). Al abrir una puerta del calendario suena un chirrido y campanitas.
+
+## Karaoke: enchufe y árboles antiguos
+Al pulsar Cantar el árbol se enchufa (cable por debajo hasta la toma) y se encienden las luces. Al terminar las 3 estrofas se desbloquea (kw_arbol_ok) el botón «Die alten Weihnachtsbäume» (js/temas2.js, js/ilus3.js) con la historia de las velas en los árboles, con traducción, gramática y vocabulario.

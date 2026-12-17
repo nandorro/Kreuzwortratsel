@@ -54,7 +54,7 @@ const Karaoke = (() => {
       const [c1, c2] = cols[i % cols.length]; i++;
       luces.push(`<g class="luz"><circle cx="${CX + dx}" cy="${y}" r="6" fill="${c1}"/><circle cx="${CX + dx}" cy="${y}" r="6" fill="url(#bola)" style="mix-blend-mode:multiply"/><circle cx="${CX + dx}" cy="${y}" r="6" fill="${c2}" opacity=".35"/><ellipse cx="${CX + dx - 2}" cy="${y - 2.4}" rx="2" ry="1.3" fill="#fff" opacity=".9"/><rect x="${CX + dx - 1.5}" y="${y - 8}" width="3" height="2.6" fill="#d9b44a"/></g>`);
     }));
-    return `<svg viewBox="0 0 240 350" class="arbol" role="img" aria-label="Weihnachtsbaum · Árbol de Navidad">
+    return `<svg viewBox="0 0 290 372" class="arbol" role="img" aria-label="Weihnachtsbaum · Árbol de Navidad">
       <defs>
         <radialGradient id="fondo" cx=".5" cy=".55" r=".6"><stop offset="0" stop-color="#2a4a3a" stop-opacity=".55"/><stop offset="1" stop-color="#000" stop-opacity="0"/></radialGradient>
         <linearGradient id="vd" x1="0" x2="1"><stop offset="0" stop-color="#1c7a40"/><stop offset=".45" stop-color="#0f5a2d"/><stop offset="1" stop-color="#06301a"/></linearGradient>
@@ -63,9 +63,10 @@ const Karaoke = (() => {
         <linearGradient id="tr" x1="0" x2="1"><stop offset="0" stop-color="#8a5a33"/><stop offset=".5" stop-color="#5a3519"/><stop offset="1" stop-color="#2e1b0b"/></linearGradient>
         <radialGradient id="bola" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#777"/></radialGradient>
         <radialGradient id="est" cx=".4" cy=".35" r=".8"><stop offset="0" stop-color="#fffbd0"/><stop offset=".6" stop-color="#ffd84d"/><stop offset="1" stop-color="#c78a00"/></radialGradient>
-        <filter id="sombra" x="-10%" y="-10%" width="120%" height="140%"><feDropShadow dx="0" dy="1.4" stdDeviation="1" flood-color="#000" flood-opacity=".5"/></filter>
+        <linearGradient id="suelo" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2a1a0c"/><stop offset="1" stop-color="#0c0703"/></linearGradient><filter id="sombra" x="-10%" y="-10%" width="120%" height="140%"><feDropShadow dx="0" dy="1.4" stdDeviation="1" flood-color="#000" flood-opacity=".5"/></filter>
       </defs>
       <ellipse cx="120" cy="190" rx="118" ry="160" fill="url(#fondo)"/>
+      <rect y="340" width="290" height="32" fill="url(#suelo)" opacity=".85"/>
       <ellipse cx="120" cy="338" rx="84" ry="7" fill="#000" opacity=".4"/>
       <path d="M110 300h20l4 34h-28z" fill="url(#tr)"/>
       ${capas}
@@ -74,6 +75,13 @@ const Karaoke = (() => {
         <rect x="26" y="318" width="34" height="22" fill="#b3121b"/><rect x="26" y="318" width="34" height="5" fill="#e04555"/><rect x="41" y="318" width="4" height="22" fill="#ffd84d"/>
         <rect x="178" y="322" width="30" height="18" fill="#1768b3"/><rect x="178" y="322" width="30" height="4" fill="#4da3e6"/><rect x="190" y="322" width="4" height="18" fill="#fff"/>
         <rect x="150" y="330" width="22" height="10" fill="#7d2a8a"/><rect x="159" y="330" width="3" height="10" fill="#ffd84d"/>
+      </g>
+      <g id="enchufe">
+        <path id="cable-d" d="" stroke="#111" stroke-width="4.2" fill="none" stroke-linecap="round"/><path id="cable-l" d="" stroke="#6a6a72" stroke-width="1" fill="none" stroke-linecap="round" opacity=".7"/>
+        <rect x="268" y="318" width="14" height="40" rx="3" fill="#e8e4d8" stroke="#9c9688"/><rect x="268" y="318" width="4" height="40" rx="2" fill="#fff" opacity=".7"/>
+        <rect x="266" y="333" width="3" height="3.4" fill="#222"/><rect x="266" y="343" width="3" height="3.4" fill="#222"/>
+        <g id="plug"><rect x="-26" y="-10" width="26" height="20" rx="5" fill="#2a2a30"/><rect x="-26" y="-10" width="26" height="5" rx="2.5" fill="#55555e" opacity=".8"/><rect x="0" y="-6" width="8" height="3" fill="#c9ccd4"/><rect x="0" y="3" width="8" height="3" fill="#c9ccd4"/></g>
+        <circle id="destello" cx="266" cy="340" r="4" fill="#fff6b0" opacity="0"/>
       </g>
       ${luces.join("")}
       <g filter="url(#sombra)"><polygon id="estrella" points="120,6 126,24 146,24 130,35 136,54 120,43 104,54 110,35 94,24 114,24" fill="url(#est)" stroke="#fff3b0" stroke-width="1.2"/></g>
@@ -93,6 +101,7 @@ const Karaoke = (() => {
         <span class="tabs" id="tabs">${E.map((_, i) => `<button data-e="${i}">${i + 1}</button>`).join("")}</span>
         <button class="btn pq claro" id="b-es">🌐 Español</button>
         <button class="btn pq claro" id="b-anleitung">❓ Anleitung · Instrucciones</button>
+        <button class="btn pq viejo" id="b-viejo" disabled title="Singe alle 3 Strophen · Canta las 3 estrofas para desbloquear">🔒 Die alten Weihnachtsbäume · Los antiguos árboles</button>
       </div>
       <div class="kara">
         <div class="kara-arbol">${arbol()}</div>
@@ -132,22 +141,54 @@ const Karaoke = (() => {
     }
     function siguiente() {
       if (estrofa < E.length - 1) { estrofa++; pintar(); empezar(); }
-      else { detener(); estrofa = 0; pintar(); }
+      else { detener(); estrofa = 0; pintar(); desbloquear(); }
+    }
+    // --- el cable del árbol y el enchufe ---
+    const svg = el.querySelector(".arbol"), cableD = el.querySelector("#cable-d"), cableL = el.querySelector("#cable-l"), plug = el.querySelector("#plug");
+    let enchufado = false, esperando = false, anim = 0;
+    const P0 = [204, 362, -9], P1 = [268, 340, 0];
+    function poner(t) {
+      const e = t * t * (3 - 2 * t), px = P0[0] + (P1[0] - P0[0]) * e, py = P0[1] + (P1[1] - P0[1]) * e, rot = P0[2] * (1 - e), r = rot * Math.PI / 180;
+      const ex = px - 26 * Math.cos(r), ey = py - 26 * Math.sin(r), d = `M124 334 C140 372 ${(ex - 46).toFixed(1)} ${(ey + 20).toFixed(1)} ${ex.toFixed(1)} ${ey.toFixed(1)}`;
+      cableD.setAttribute("d", d); cableL.setAttribute("d", d); plug.setAttribute("transform", `translate(${px.toFixed(1)} ${py.toFixed(1)}) rotate(${rot.toFixed(1)})`);
+    }
+    function mover(de, a, ms, fin) {
+      clearInterval(anim); const t0 = Date.now();
+      anim = setInterval(() => { const k = Math.min(1, (Date.now() - t0) / ms); poner(de + (a - de) * k); if (k >= 1) { clearInterval(anim); fin && fin(); } }, 16);
+    }
+    poner(0);
+    function destello() { const d = el.querySelector("#destello"); d.animate([{ opacity: 1, r: 4 }, { opacity: 0, r: 22 }], { duration: 450 }); }
+    function arrancar() {
+      prog = Musica.karaokeEmpezar("O Tannenbaum"); corriendo = true;
+      raf = setInterval(marca, 40);
     }
     function empezar() {
       clearInterval(raf);
-      prog = Musica.karaokeEmpezar("O Tannenbaum"); corriendo = true;
       el.querySelector("#b-sing").textContent = "■ Stopp · Parar";
-      raf = setInterval(marca, 40);
+      if (enchufado) { arrancar(); return; }
+      esperando = true;   // primero se ve cómo se enchufa el árbol
+      mover(0, 1, 850, () => { enchufado = true; svg.classList.add("encendido"); destello(); Musica.clic(true); if (esperando) { esperando = false; arrancar(); } });
     }
-    function detener() {
-      corriendo = false; clearInterval(raf); Musica.karaokeParar();
+    function desbloquear() {
+      if (localStorage.getItem("kw_arbol_ok")) return;
+      localStorage.setItem("kw_arbol_ok", "1"); abrirViejo(true);
+    }
+    function abrirViejo(nuevo) {
+      const b = el.querySelector("#b-viejo"); b.disabled = false; b.classList.add("abierto"); b.textContent = "🕯️ Die alten Weihnachtsbäume · Los antiguos árboles"; b.title = "";
+      b.onclick = () => { location.hash = "#/baumalt"; };
+      if (nuevo) { Victoria.lanzar(4200); Musica.victoria(); Victoria.pulsar(b, true); }
+    }
+    if (localStorage.getItem("kw_arbol_ok")) abrirViejo(false);
+    function detener(mantener) {
+      esperando = false; corriendo = false; clearInterval(raf); Musica.karaokeParar();
+      if (!mantener && enchufado) { enchufado = false; svg.classList.remove("encendido"); mover(1, 0, 500); }
+      else if (!mantener) { mover(0, 0, 1); }
       el.querySelector("#b-sing").textContent = "▶ Singen · Cantar";
       sil.forEach((s) => s.classList.remove("cantada", "ahora")); luces.forEach((l) => l.classList.remove("on")); estrella.classList.remove("on");
       letra.querySelectorAll(".kl").forEach((k) => k.classList.remove("fila-act"));
     }
-    el.querySelector("#b-sing").onclick = () => (corriendo ? detener() : empezar());
-    tabs.onclick = (e) => { const b = e.target.closest("button"); if (!b) return; const era = corriendo; if (era) detener(); estrofa = +b.dataset.e; pintar(); if (era) empezar(); };
+    el.querySelector("#b-sing").onclick = () => ((corriendo || esperando) ? detener() : empezar());
+    tabs.onclick = (e) => { const b = e.target.closest("button"); if (!b) return; const era = corriendo; if (era) detener(true); estrofa = +b.dataset.e; pintar(); if (era) empezar(); };
     el.querySelector("#b-es").onclick = () => { verES = !verES; pintar(); };
     el.querySelector("#b-ayuda").onclick = el.querySelector("#b-anleitung").onclick = () => Ayuda.abrir("karaoke");
     el.querySelector("#atras").onclick = () => { location.hash = "#/"; };

@@ -1,7 +1,7 @@
 // Navegación por #/ : menú, #/cruci, #/adviento
 (function () {
   const app = document.getElementById("app");
-  const TEMAS_RUTA = ["heiligabend", "silvester", "kerze1", "kerze2", "kerze3", "kerze4"];
+  const TEMAS_RUTA = ["baumalt", "heiligabend", "silvester", "kerze1", "kerze2", "kerze3", "kerze4"];
   // Cuatro velas de Adviento animadas: cada una abre una tradición
   const VELAS = [["kerze1", "1. Advent", "Adventskranz", 78, "#c8303a"], ["kerze2", "2. Advent", "Nikolaus", 92, "#fffaf0"], ["kerze3", "3. Advent", "Christkind", 84, "#c8303a"], ["kerze4", "4. Advent", "Weihnachtsmarkt", 100, "#fffaf0"]];
   const vela = ([id, t1, t2, alto, col], i) => `<a class="vela-b" href="#/${id}" aria-label="${t1}: ${t2}" style="--d:${i * 0.37}s">

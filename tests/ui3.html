@@ -12,13 +12,17 @@ const f = document.getElementById("f"), log = [];
   M.karaokeParar = () => {};
   d.getElementById("b-sing").click();
   log.push("boton: " + d.getElementById("b-sing").textContent);
+  await new Promise((ok) => setTimeout(ok, 1200));   // el árbol se enchufa antes de sonar
+  log.push("enchufado: " + d.querySelector(".arbol").classList.contains("encendido") + ", boton viejo bloqueado: " + d.getElementById("b-viejo").disabled);
   const paso = (t) => new Promise((ok) => { reloj = t; setTimeout(ok, 120); });
   await paso(0.35); log.push("t=0.35 ahora: '" + [...d.querySelectorAll(".sy.ahora")].map((x) => x.textContent) + "' cantadas=" + d.querySelectorAll(".sy.cantada").length);
   await paso(0.3 + 9 * 0.4 + 0.05); log.push("10a nota: ahora='" + [...d.querySelectorAll(".sy.ahora")].map((x) => x.textContent) + "' cantadas=" + d.querySelectorAll(".sy.cantada").length + " luces=" + d.querySelectorAll(".luz.on").length);
   await paso(0.3 + 45 * 0.4 + 0.05); log.push("ultima: ahora='" + [...d.querySelectorAll(".sy.ahora")].map((x) => x.textContent) + "' cantadas=" + d.querySelectorAll(".sy.cantada").length);
   await paso(21); log.push("pasa a estrofa: " + d.querySelector("#tabs .act").textContent + ", lanzadas=" + lanzadas.length);
   await paso(42); await paso(63); log.push("tras 3 estrofas: boton=" + d.getElementById("b-sing").textContent + ", estrofa=" + d.querySelector("#tabs .act").textContent);
-  d.getElementById("b-es").click(); log.push("sin es: " + d.getElementById("letra").classList.contains("sin-es"));
+  log.push("tras cantar: desbloqueado=" + !d.getElementById("b-viejo").disabled + ", enchufado=" + d.querySelector(".arbol").classList.contains("encendido") + ", guardado=" + w.localStorage.getItem("kw_arbol_ok"));
+  d.getElementById("b-viejo").click(); log.push("ruta: " + w.location.hash);
+  d.getElementById("b-es") && d.getElementById("b-es").click(); log.push("sin es: " + d.getElementById("letra").classList.contains("sin-es"));
   const t = [...d.querySelectorAll(".kl .de")].map((x) => x.textContent.trim()).join(" / "); log.push(t);
   } catch (e) { log.push("ERROR " + e.stack); }
   document.getElementById("out").textContent = "RESULTADO\n" + log.join("\n");
