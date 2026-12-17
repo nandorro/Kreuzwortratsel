@@ -20,3 +20,6 @@ Prueba de datos: `node tests/test_datos.js`. Los textos del calendario están en
 ## Progreso guardado
 No hay botón de guardar: todo se guarda solo en el navegador de cada persona (localStorage), sin cuentas ni servidor.
 Se recuerda la sección, las palabras encontradas, las letras colocadas, las pistas, las puertas leídas, la puerta abierta y la música elegida.
+
+## Übersetzung · Traducción (calendario)
+Cada historia del Adventskalender tiene un botón "🌐 Übersetzung · Traducción" que abre al lado la versión en español, una tabla de verbos (`js/adviento_gram.js`) y las notas de gramática principales. Se recuerda al recargar.

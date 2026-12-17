@@ -42,15 +42,25 @@ const Adviento = (() => {
       }
       hechas.add(d); localStorage.setItem("kw_abiertas", JSON.stringify([...hechas])); localStorage.setItem("kw_puerta", d);
       el.querySelector(`.dia[data-d="${d}"]`).classList.add("abierta"); el.querySelector("#cont").textContent = `${hechas.size} / 24`;
+      const G = (window.ADVIENTO_GRAM || {})[d] || { verbos: [], gram: [] };
       papel.className = "papel " + h.color;
-      papel.innerHTML = `<button class="cerrar" aria-label="Cerrar">✕</button><div class="n">${d}</div>
-        ${h.premio ? `<div class="premio">🏆 ${h.premio}</div>` : ""}${h.nuevo ? `<div class="premio nuevo">✨ Neue Geschichte für diese Tür · Cuento nuevo para esta puerta</div>` : ""}
-        ${h.titulo ? `<h3>${h.titulo}</h3>` : ""}${h.texto.map((p) => `<p>${p}</p>`).join("")}
-        <button class="btn pq pista-btn" id="b-pista">💡 Hilfe · Pista</button>
-        <div class="es-t" id="es-t" hidden>${(ES[d] || []).map((p) => `<p>${p}</p>`).join("")}</div>`;
+      papel.innerHTML = `<button class="cerrar" aria-label="Cerrar">✕</button><div class="cols">
+        <div class="col-de"><div class="n">${d}</div>
+          ${h.premio ? `<div class="premio">🏆 ${h.premio}</div>` : ""}${h.nuevo ? `<div class="premio nuevo">✨ Neue Geschichte für diese Tür · Cuento nuevo para esta puerta</div>` : ""}
+          ${h.titulo ? `<h3>${h.titulo}</h3>` : ""}${h.texto.map((p) => `<p>${p}</p>`).join("")}
+          <button class="btn pq pista-btn" id="b-pista">🌐 Übersetzung · Traducción</button></div>
+        <aside class="es-t" id="es-t" hidden>
+          <h4>🇪🇸 Traducción</h4>${(ES[d] || []).map((p) => `<p>${p}</p>`).join("")}
+          <h4>🔤 Verbos de esta historia</h4>
+          <div class="tabla-v"><table><thead><tr><th>En el texto</th><th>Infinitivo</th><th>Forma</th><th>Significado</th></tr></thead><tbody>
+            ${G.verbos.map((v) => `<tr><td><b>${v[0]}</b></td><td>${v[1]}</td><td>${v[2]}</td><td>${v[3]}</td></tr>`).join("")}</tbody></table></div>
+          <h4>📘 Gramática principal</h4><ul>${G.gram.map((x) => `<li>${x}</li>`).join("")}</ul>
+        </aside></div>`;
       papel.querySelector(".cerrar").onclick = cerrar;
-      const t = papel.querySelector("#es-t"); t.hidden = localStorage.getItem("kw_trad") !== String(d);
-      papel.querySelector("#b-pista").onclick = () => { t.hidden = !t.hidden; if (t.hidden) localStorage.removeItem("kw_trad"); else localStorage.setItem("kw_trad", d); };
+      const t = papel.querySelector("#es-t");
+      const abrirES = (si) => { t.hidden = !si; papel.classList.toggle("con-es", si); if (si) localStorage.setItem("kw_trad", d); else localStorage.removeItem("kw_trad"); };
+      abrirES(localStorage.getItem("kw_trad") === String(d));
+      papel.querySelector("#b-pista").onclick = () => abrirES(t.hidden);
       papel.scrollTop = 0; modal.hidden = false;
     }
     el.querySelectorAll(".puerta").forEach((b) => b.onclick = () => abrir(+b.dataset.d));

@@ -11,7 +11,7 @@ const esperar = (ms) => new Promise((r) => setTimeout(r, ms));
   d.querySelector('.dia[data-d="18"]').click(); log.push("18 cerrada muestra: " + d.getElementById("papel").textContent.slice(0, 40).replace(/\s+/g, " "));
   d.querySelector(".cerrar").click();
   d.querySelector('.dia[data-d="10"]').click(); log.push("10: " + d.querySelector("#papel h3").textContent);
-  d.getElementById("b-pista").click(); log.push("traduccion visible: " + !d.getElementById("es-t").hidden + " -> " + d.getElementById("es-t").textContent.slice(0, 40));
+  d.getElementById("b-pista").click(); log.push("verbos en tabla: " + d.querySelectorAll("#es-t tbody tr").length + ", gramatica: " + d.querySelectorAll("#es-t li").length + ", ancho con-es: " + d.getElementById("papel").classList.contains("con-es")); log.push("traduccion visible: " + !d.getElementById("es-t").hidden + " -> " + d.getElementById("es-t").textContent.slice(0, 40));
   // refrescar
   w = await cargar("../index.html?hoy=2026-12-17#/adviento"); d = w.document; await esperar(200);
   log.push("tras refrescar: puerta abierta=" + !d.getElementById("modal").hidden + ", marcadas=" + d.querySelectorAll(".dia.abierta").length);

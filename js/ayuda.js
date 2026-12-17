@@ -26,14 +26,14 @@ const Ayuda = (() => {
         "3. Eine Tür ist noch zu? Dann ist der Tag noch nicht da. Du musst warten.",
         "4. Jeden Tag gibt es eine neue Geschichte. Am 24. Dezember liest du die Weihnachtsgeschichte von Jesus.",
         "5. Gelesene Türen bleiben offen. Das Programm merkt sich das.",
-        "Brauchst du Hilfe? Tippe auf „💡 Hilfe“. Dann siehst du die Geschichte auf Spanisch."],
+        "Brauchst du Hilfe? Tippe auf „🌐 Übersetzung“. Dann siehst du die Geschichte auf Spanisch, die Verben und die Grammatik."],
       es: ["Cómo funciona:",
         "1. Este es el calendario de diciembre.",
         "2. Toca un número. Entonces lees un cuento.",
         "3. ¿Una puerta sigue cerrada? Entonces ese día todavía no ha llegado. Tienes que esperar.",
         "4. Cada día hay un cuento nuevo. El 24 de diciembre lees la historia de Navidad de Jesús.",
         "5. Las puertas leídas quedan abiertas. La aplicación lo recuerda.",
-        "¿Necesitas ayuda? Toca «💡 Pista». Verás el cuento en español."],
+        "¿Necesitas ayuda? Toca «🌐 Traducción». Verás el cuento en español, los verbos y la gramática principal."],
     },
   };
   T.karaoke = {
