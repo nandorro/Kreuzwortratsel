@@ -45,8 +45,9 @@ const Adviento = (() => {
       const G = (window.ADVIENTO_GRAM || {})[d] || { verbos: [], gram: [] };
       papel.className = "papel " + (h.color === "verde" ? "verde" : "rojo");
       papel.innerHTML = `<button class="cerrar" aria-label="Cerrar">✕</button><div class="cols">
-        <div class="col-de"><div class="n">${d}</div>
+        <div class="col-de">
           ${h.premio ? `<div class="premio">🏆 ${h.premio}</div>` : ""}${h.nuevo ? `<div class="premio nuevo">✨ Neue Geschichte für diese Tür · Cuento nuevo para esta puerta</div>` : ""}
+          <div class="dnum"><span>${d}</span> ${d}. Dezember</div>
           ${h.titulo ? `<h3>${h.titulo}</h3>` : ""}${h.texto.map((p) => `<p>${p}</p>`).join("")}
           <button class="btn pq pista-btn" id="b-pista">🌐 Übersetzung · Traducción</button></div>
         <aside class="es-t" id="es-t" hidden>

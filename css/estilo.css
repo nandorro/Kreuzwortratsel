@@ -162,3 +162,6 @@ body{font-family:"Segoe UI",system-ui,-apple-system,sans-serif;color:var(--tinta
   .papel.con-es .es-t{margin-top:0;overflow:auto;max-height:calc(90vh - 50px)}
 }
 .papel .n{display:none}
+.papel .dnum{display:flex;align-items:center;justify-content:center;gap:8px;color:var(--oro);font-size:.9rem;letter-spacing:.06em;margin:2px 0 4px;padding-right:30px}
+.papel .dnum span{display:inline-flex;align-items:center;justify-content:center;min-width:1.9em;height:1.9em;border-radius:50%;background:var(--oro);color:#5a0e14;font:700 .95rem Georgia,serif}
+.papel .premio{margin-top:6px}
