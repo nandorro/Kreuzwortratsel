@@ -21,6 +21,7 @@ const Adviento = (() => {
       <div class="barra"><button class="atras" id="atras">← Menü</button><h2>Adventskalender</h2>
         <button class="ico-btn" id="b-ayuda" title="Anleitung / Instrucciones">❓</button><span class="cont" id="cont">${hechas.size} / 24</span></div>
       <p class="instr">Dezember 2026 · Tippe auf eine Zahl. Cada día se abre una puerta nueva.</p>
+      <div class="fin-cal" id="fin-cal" hidden>🎉 <b>Alle 24 Türen geöffnet! Frohe Weihnachten!</b> · ¡Las 24 puertas abiertas! ¡Feliz Navidad!</div>
       <div class="acciones"><button class="btn pq claro" id="b-anleitung">❓ Anleitung · Instrucciones</button></div>
       <div class="mes"><div class="semana">${["Mo", "Di", "Mi", "Do", "Fr", "Sa", "So"].map((s) => `<b>${s}</b>`).join("")}</div>
         <div class="dias">${cel}</div></div>
@@ -61,9 +62,15 @@ const Adviento = (() => {
       const t = papel.querySelector("#es-t");
       const abrirES = (si) => { t.hidden = !si; papel.classList.toggle("con-es", si); if (si) localStorage.setItem("kw_trad", d); else localStorage.removeItem("kw_trad"); };
       abrirES(localStorage.getItem("kw_trad") === String(d));
-      papel.querySelector("#b-pista").onclick = () => abrirES(t.hidden);
+      const bp = papel.querySelector("#b-pista"); bp.classList.toggle("activo", !t.hidden);
+      bp.onclick = () => { const si = t.hidden; abrirES(si); Victoria.pulsar(bp, si); };
       papel.scrollTop = 0; modal.hidden = false;
+      if (hechas.size === 24) {
+        el.querySelector("#fin-cal").hidden = false;
+        if (!localStorage.getItem("kw_cal_fin")) { localStorage.setItem("kw_cal_fin", "1"); Victoria.lanzar(); Musica.victoria(); }
+      }
     }
+    if (hechas.size === 24) el.querySelector("#fin-cal").hidden = false;
     el.querySelectorAll(".puerta").forEach((b) => b.onclick = () => abrir(+b.dataset.d));
     const ultima = +localStorage.getItem("kw_puerta"); // tras refrescar, se vuelve a la puerta que estaba abierta
     if (ultima && llegado(ultima)) abrir(ultima);

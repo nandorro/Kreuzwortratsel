@@ -29,5 +29,11 @@ const Victoria = (() => {
     cohete(); paso();
     cv.addEventListener("click", () => cv.remove());
   }
-  return { lanzar };
+  // Botón de activar/desactivar: queda "pulsado" (clase activo), con onda de luz y sonido
+  function pulsar(btn, on) {
+    btn.classList.toggle("activo", !!on); btn.setAttribute("aria-pressed", on ? "true" : "false");
+    btn.classList.remove("pulsa"); void btn.offsetWidth; btn.classList.add("pulsa");
+    if (typeof Musica !== "undefined") Musica.clic(!!on);
+  }
+  return { lanzar, pulsar };
 })();

@@ -161,5 +161,20 @@ const Musica = (() => {
     } catch (_) { /* sin audio: solo el efecto visual */ }
   }
 
-  return { victoria, campanilla, armar, PISTAS, karaoke, karaokeEmpezar, karaokeAhora, karaokeParar };
+  // Pulsar un botón: "pop" al activar (sube) y más grave al desactivar (baja)
+  function clic(on) {
+    if (!quiere()) return;
+    try {
+      preparar(); if (ctx.resume) ctx.resume();
+      const t = ctx.currentTime + 0.01, o = ctx.createOscillator(), v = ctx.createGain();
+      o.type = "triangle"; o.frequency.setValueAtTime(on ? 520 : 760, t); o.frequency.exponentialRampToValueAtTime(on ? 1040 : 380, t + 0.09);
+      v.gain.setValueAtTime(0.0001, t); v.gain.exponentialRampToValueAtTime(0.35, t + 0.012); v.gain.exponentialRampToValueAtTime(0.0001, t + 0.16);
+      o.connect(v); v.connect(ctx.destination); o.start(t); o.stop(t + 0.2);
+      if (on) { const o2 = ctx.createOscillator(), v2 = ctx.createGain(); o2.type = "sine"; o2.frequency.value = 2093;
+        v2.gain.setValueAtTime(0.0001, t + 0.06); v2.gain.exponentialRampToValueAtTime(0.12, t + 0.07); v2.gain.exponentialRampToValueAtTime(0.0001, t + 0.5);
+        o2.connect(v2); v2.connect(ctx.destination); o2.start(t + 0.06); o2.stop(t + 0.55); }
+    } catch (_) { /* sin audio */ }
+  }
+
+  return { clic, victoria, campanilla, armar, PISTAS, karaoke, karaokeEmpezar, karaokeAhora, karaokeParar };
 })();

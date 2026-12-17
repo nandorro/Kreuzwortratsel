@@ -180,7 +180,7 @@ const Cruci = (() => {
     el.querySelector("#b-hilfe").onclick = () => alt("panel");
     el.querySelector("#b-anleitung").onclick = () => Ayuda.abrir("cruci");
     el.querySelector("#b-ayuda").onclick = () => Ayuda.abrir("cruci");
-    el.querySelector("#h-trad").onclick = () => { verTodas = !verTodas; el.querySelector("#lista").open = true; mostrarTrad(); guardar(); };
+    el.querySelector("#h-trad").onclick = (ev) => { verTodas = !verTodas; Victoria.pulsar(ev.currentTarget, verTodas); el.querySelector("#lista").open = true; mostrarTrad(); guardar(); };
     el.querySelector("#h-letra").onclick = () => {
       if (terminado) return;
       let i = elegida !== null && !hallada[elegida] ? elegida : hallada.findIndex((h) => !h);
@@ -228,6 +228,7 @@ const Cruci = (() => {
 
     // --- restaurar el progreso guardado ---
     verUltima(false);
+    if (guardado.vt) el.querySelector("#h-trad").classList.add("activo");
     Object.entries(guardado.h || {}).forEach(([i, cs]) => { if (cs && cs.length) marcar(+i, cs, true); });
     if (terminado) [...puestas].forEach((k) => colocar(k, true));
     else Object.entries(guardado.pi || {}).forEach(([i, n]) => { if (!hallada[i]) { pistaN[i] = n; ubic[i].slice(0, n).forEach((k) => cel[k].classList.add("pista")); } });
