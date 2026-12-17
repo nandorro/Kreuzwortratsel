@@ -6,6 +6,7 @@ Web estática (HTML, CSS y JavaScript) con dos apartados de Navidad en alemán:
    (arrastrando, o tocando letra a letra). Al encontrar las 22, las letras sueltas se iluminan y, al tocarlas,
    ocupan su sitio (de arriba abajo y de izquierda a derecha) y revelan la frase escondida.
 2. **Adventskalender**: diciembre de 2026 en forma de calendario; al tocar un número se lee el microrrelato de detrás.
+3. **O Tannenbaum** (karaoke): un árbol que enciende sus luces, la letra (3 estrofas, Ernst Anschütz, dominio público) que se ilumina sílaba a sílaba al ritmo de la melodía y la traducción al español al lado. Aquí solo suena O Tannenbaum; en las otras dos secciones suenan los villancicos.
 
 Música de fondo: 4 villancicos sintetizados con Web Audio (O Tannenbaum, Stille Nacht, Morgen kommt der Weihnachtsmann, Jingle Bells); botón 🔔 arriba a la derecha para elegir o silenciar.
 Botones **❓ Anleitung · Instrucciones** (alemán A1 y español) y **💡 Hilfe · Pista** (traducir palabras, iluminar una letra; en el calendario, el cuento en español).

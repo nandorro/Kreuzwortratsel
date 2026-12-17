@@ -92,9 +92,27 @@ const Musica = (() => {
     panel.addEventListener("click", (e) => { const b = e.target.closest("button[data-i]"); if (b) { elegir(+b.dataset.i); panel.hidden = true; } });
     document.addEventListener("pointerdown", (e) => { if (!panel.hidden && !e.target.closest("#panel-musica,#btn-musica")) panel.hidden = true; });
     reflejar();
-    const primero = () => { if (quiere() && !sonando) iniciar(); };
+    const primero = () => { if (quiere() && !sonando && !enKaraoke) iniciar(); };
     document.addEventListener("pointerdown", primero, { once: true });
     document.addEventListener("keydown", primero, { once: true });
   }
-  return { armar, PISTAS };
+  // --- modo karaoke: solo suena O Tannenbaum, bajo el control de la pantalla del karaoke ---
+  let enKaraoke = false;
+  function karaoke(on) {
+    enKaraoke = on;
+    const b = document.getElementById("btn-musica"), pn = document.getElementById("panel-musica");
+    if (on) { if (sonando) parar(); if (b) b.style.display = "none"; if (pn) pn.hidden = true; }
+    else { karaokeParar(); if (b) b.style.display = ""; if (quiere()) iniciar(); }
+  }
+  // Programa una vez la melodía de "nombre" y devuelve el reloj y el instante de cada nota (sin contar silencios)
+  function karaokeEmpezar(nombre) {
+    karaokeParar(); preparar(); ctx.resume();
+    const p = PISTAS.find((x) => x.nombre === nombre);
+    let t = ctx.currentTime + 0.25; const inicios = [];
+    p.notas.forEach(([n, d]) => { if (n !== "R") { nota(N[n], t, d * p.unidad); inicios.push(t); } t += d * p.unidad; });
+    return { inicios, fin: t };
+  }
+  const karaokeAhora = () => (ctx ? ctx.currentTime : 0);
+  function karaokeParar() { if (ctx && !sonando) { ctx.close(); ctx = null; } }
+  return { armar, PISTAS, karaoke, karaokeEmpezar, karaokeAhora, karaokeParar };
 })();

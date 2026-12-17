@@ -36,6 +36,22 @@ const Ayuda = (() => {
         "¿Necesitas ayuda? Toca «💡 Pista». Verás el cuento en español."],
     },
   };
+  T.karaoke = {
+    de: ["So geht es:",
+      "1. Tippe auf „Singen“.",
+      "2. Die Melodie von O Tannenbaum spielt.",
+      "3. Die Wörter leuchten gelb. Singe mit!",
+      "4. Neben jeder Zeile siehst du die Übersetzung auf Spanisch.",
+      "5. Es gibt drei Strophen. Tippe auf 1, 2 oder 3.",
+      "Du willst nur den Text auf Deutsch sehen? Tippe auf „Español an/aus“."],
+    es: ["Cómo funciona:",
+      "1. Toca «Cantar».",
+      "2. Suena la melodía de O Tannenbaum.",
+      "3. Las palabras se iluminan en amarillo. ¡Canta!",
+      "4. Al lado de cada línea ves la traducción al español.",
+      "5. Hay tres estrofas. Toca 1, 2 o 3.",
+      "¿Quieres ver solo el texto en alemán? Toca «Español sí/no»."],
+  };
   function abrir(clave) {
     let m = document.getElementById("modal-ayuda");
     if (!m) { m = document.createElement("div"); m.id = "modal-ayuda"; m.className = "modal"; document.body.append(m); }
