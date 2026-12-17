@@ -114,5 +114,24 @@ const Musica = (() => {
   }
   const karaokeAhora = () => (ctx ? ctx.currentTime : 0);
   function karaokeParar() { if (ctx && !sonando) { ctx.close(); ctx = null; } }
-  return { armar, PISTAS, karaoke, karaokeEmpezar, karaokeAhora, karaokeParar };
+  // Campanillas de trineo al encontrar una palabra (suenan aunque la música esté parada, salvo que esté en "off")
+  function campanilla() {
+    if (!quiere()) return;
+    try {
+      preparar(); if (ctx.resume) ctx.resume();
+      const g = ctx.createGain(); g.gain.value = 0.5; g.connect(ctx.destination);
+      const t0 = ctx.currentTime + 0.02;
+      [1318.5, 1568, 1760, 2093, 2637].forEach((f, k) => {
+        const t = t0 + k * 0.09;
+        [[1, 0.5], [2.76, 0.18], [5.4, 0.07]].forEach(([m, a]) => {
+          const o = ctx.createOscillator(), v = ctx.createGain();
+          o.type = "sine"; o.frequency.value = f * m;
+          v.gain.setValueAtTime(0.0001, t); v.gain.exponentialRampToValueAtTime(a, t + 0.01); v.gain.exponentialRampToValueAtTime(0.0001, t + 1.1);
+          o.connect(v); v.connect(g); o.start(t); o.stop(t + 1.2);
+        });
+      });
+    } catch (_) { /* sin audio: solo el efecto visual */ }
+  }
+
+  return { campanilla, armar, PISTAS, karaoke, karaokeEmpezar, karaokeAhora, karaokeParar };
 })();

@@ -48,7 +48,7 @@ const Cruci = (() => {
       <div class="barra"><button class="atras" id="atras">← Menü</button><h2>Kreuzworträtsel</h2>
         <button class="ico-btn" id="b-ayuda" title="Anleitung / Instrucciones">❓</button><span class="cont" id="cont">0 / 22</span></div>
       <p class="instr" id="instr">Finde <b>22 Wörter</b> · Encuentra 22 palabras. Wische mit dem Finger oder tippe die Buchstaben an.</p>
-      <div class="acciones"><button class="btn pq" id="b-hilfe">💡 Hilfe · Pista</button><button class="btn pq claro" id="b-anleitung">❓ Anleitung · Instrucciones</button></div>
+      <div class="acciones"><button class="btn pq" id="b-hilfe">💡 Hilfe · Pista</button><button class="btn pq claro" id="b-anleitung">❓ Anleitung · Instrucciones</button><div class="th vacio" id="th" aria-live="polite">🎄 <span>Hier erscheint die Übersetzung · Aquí aparece la traducción</span></div></div>
       <div class="panel-hilfe" id="panel-hilfe" hidden>
         <p>Hilfe · Pista</p>
         <button class="btn pq" id="h-trad">🌐 Wörter auf Spanisch · Traducir palabras</button>
@@ -81,9 +81,29 @@ const Cruci = (() => {
 
     const guardar = () => {
       const h = {}; hallada.forEach((v, i) => { if (v) h[i] = ubic[i].length ? hCeldas[i] : []; });
-      localStorage.setItem(GUARDA, JSON.stringify({ h, p: [...puestas], pi: pistaN, vt: verTodas, vu: [...verUna], el: elegida }));
+      localStorage.setItem(GUARDA, JSON.stringify({ h, p: [...puestas], pi: pistaN, vt: verTodas, vu: [...verUna], el: elegida, ul: ultima }));
     };
     const hCeldas = {};
+    let ultima = (guardado.ul != null) ? guardado.ul : null;
+    // Palabra recién encontrada: su traducción queda junto a «Instrucciones» hasta que se encuentre otra
+    const verUltima = (nueva) => {
+      const th = el.querySelector("#th"); if (ultima == null) return; th.classList.remove("vacio");
+      th.innerHTML = `<b>🎄 ${D.palabras[ultima]}</b><span> = ${D.es[ultima]}</span>`;
+      if (nueva) { th.classList.remove("nueva"); void th.offsetWidth; th.classList.add("nueva"); }
+    };
+    function efecto(celdas) {
+      let cx = 0, cy = 0;
+      celdas.forEach((k) => { const b = cel[k].getBoundingClientRect(); cx += b.left + b.width / 2; cy += b.top + b.height / 2; });
+      cx /= celdas.length; cy /= celdas.length;
+      celdas.forEach((k) => { cel[k].classList.remove("brilla"); void cel[k].offsetWidth; cel[k].classList.add("brilla"); });
+      const emo = ["❄️", "✨", "⭐", "🎄", "🔔", "🎁", "❄️", "✨"];
+      for (let n = 0; n < 22; n++) {
+        const p = document.createElement("span"); p.className = "chispa"; p.textContent = emo[n % emo.length];
+        const a = Math.random() * Math.PI * 2, d = 50 + Math.random() * 110;
+        p.style.cssText = `left:${cx}px;top:${cy}px;--dx:${Math.cos(a) * d}px;--dy:${Math.sin(a) * d - 40}px;--r:${(Math.random() * 360 - 180) | 0}deg;font-size:${14 + (Math.random() * 14 | 0)}px`;
+        document.body.appendChild(p); setTimeout(() => p.remove(), 1500);
+      }
+    }
     const pintarSel = () => { cel.forEach((c) => c.classList.remove("sel")); sel.forEach(([r, c]) => cel[r * C + c].classList.add("sel")); };
     const limpiar = () => { sel = []; modo = null; inicio = null; pintarSel(); };
 
@@ -94,7 +114,7 @@ const Cruci = (() => {
       if (elegida === i) elegida = null;
       const n = hallada.filter(Boolean).length;
       el.querySelector("#cont").textContent = `${n} / 22`; el.querySelector("#cont2").textContent = `${n}/22`;
-      if (!silencio) { if (navigator.vibrate) navigator.vibrate(30); guardar(); }
+      if (!silencio) { ultima = i; guardar(); verUltima(true); if (navigator.vibrate) navigator.vibrate(30); efecto(celdas); Musica.campanilla(); }
       if (n === 22) todas(silencio);
     }
     function comprobar() {
@@ -206,6 +226,7 @@ const Cruci = (() => {
     el.querySelector("#atras").onclick = () => { location.hash = "#/"; };
 
     // --- restaurar el progreso guardado ---
+    verUltima(false);
     Object.entries(guardado.h || {}).forEach(([i, cs]) => { if (cs && cs.length) marcar(+i, cs, true); });
     if (terminado) [...puestas].forEach((k) => colocar(k, true));
     else Object.entries(guardado.pi || {}).forEach(([i, n]) => { if (!hallada[i]) { pistaN[i] = n; ubic[i].slice(0, n).forEach((k) => cel[k].classList.add("pista")); } });
