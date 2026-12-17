@@ -45,7 +45,7 @@ const Cruci = (() => {
     const colores = D.palabras.map((_, i) => `hsl(${Math.round(i * 360 / 22)} 62% 46%)`);
 
     el.innerHTML = `
-      <div class="barra"><button class="atras" id="atras">← Menü</button><h2>Kreuzworträtsel</h2>
+      <div class="barra"><button class="atras" id="atras">← Menü</button><h2>Buchstabensuppe</h2>
         <button class="ico-btn" id="b-ayuda" title="Anleitung / Instrucciones">❓</button><span class="cont" id="cont">0 / 22</span></div>
       <p class="instr" id="instr">Finde <b>22 Wörter</b> · Encuentra 22 palabras. Wische mit dem Finger oder tippe die Buchstaben an.</p>
       <div class="acciones"><button class="btn pq" id="b-hilfe">💡 Hilfe · Pista</button><button class="btn pq claro" id="b-anleitung">❓ Anleitung · Instrucciones</button><button class="btn pq reset" id="b-reset">↺ Reset</button><div class="th vacio" id="th" aria-live="polite">🎄 <span>Hier erscheint die Übersetzung · Aquí aparece la traducción</span></div></div>

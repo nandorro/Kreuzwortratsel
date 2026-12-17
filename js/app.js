@@ -18,7 +18,7 @@
         <g class="llama-v"><path d="M45 ${150 - alto - 44} q-14 24 0 40 q14 -16 0 -40z" fill="url(#v${i}l)"/><path d="M45 ${150 - alto - 28} q-6 14 0 22 q6 -8 0 -22z" fill="#fffbe2"/></g></svg>
       <b>${t1}</b><small>${t2}</small></a>`;
   const OPC = [
-    ["cruci", "", "🔤", "1 · Kreuzworträtsel", "Finde 22 Wörter und lies den Satz.", "Encuentra 22 palabras y descubre la frase."],
+    ["cruci", "", "🔤", "1 · Buchstabensuppe", "Finde 22 Wörter und lies den Satz.", "Encuentra 22 palabras y descubre la frase."],
     ["adviento", "roja", "🎁", "2 · Adventskalender", "Jeden Tag eine neue Tür und eine Geschichte.", "Cada día una puerta nueva y un cuento."],
     ["karaoke", "", "🎤", "3 · O Tannenbaum", "Singe mit: der Text leuchtet im Takt.", "Canta: la letra se ilumina al ritmo."],
     ["heiligabend", "roja", "🦆", "4 · Heiligabend", "So feiert man Weihnachten in Deutschland.", "Así se celebra la Navidad en Alemania."],
@@ -29,7 +29,7 @@
     app.innerHTML = `
       <div class="menu-vp">
         <div class="fila fila-top">${vela(VELAS[0], 0)}
-          <header class="portada"><div class="estrella">✦</div><h1>Kreuzworträtsel</h1><p>Weihnachten · Alemán</p></header>${vela(VELAS[1], 1)}</div>
+          <header class="portada"><div class="estrella">✦</div><h1>Weihnachts&shy;kreuz&shy;worträtsel</h1><p>Weihnachten · Alemán</p></header>${vela(VELAS[1], 1)}</div>
         <div class="opciones">${OPC.map(([id, cl, ico, t, de, es]) => `<a class="tarjeta ${cl}" href="#/${id}"><span class="ico">${ico}</span><span><b>${t}</b>
           <span class="de">${de}</span><small class="es">${es}</small></span></a>`).join("")}</div>
         <div class="fila fila-bot">${vela(VELAS[2], 2)}<p class="pie">Frohe Weihnachten! 🎄<br><small>Tippe auf eine Kerze · Toca una vela</small></p>${vela(VELAS[3], 3)}</div>

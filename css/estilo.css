@@ -241,7 +241,7 @@ body{font-family:"Segoe UI",system-ui,-apple-system,sans-serif;color:var(--tinta
 .opciones .tarjeta .de{display:block;font-size:clamp(.82rem,1.9vh,1rem);line-height:1.25}
 .opciones .tarjeta .es{display:block;font-size:clamp(.66rem,1.5vh,.8rem);opacity:.78;font-style:italic;line-height:1.2}
 .en-menu .pie{margin:0 0 4px;font-size:clamp(.85rem,2vh,1rem);line-height:1.3}.en-menu .pie small{font-size:.7rem;opacity:.8}
-.en-menu .portada h1{font-size:clamp(1.2rem,4.9vw,2.4rem)}
+.en-menu .portada h1{font-size:clamp(.95rem,4vw,2.1rem)}
 @media (max-height:700px){.en-menu .vela-b svg{width:clamp(40px,min(12vw,9vh),70px)}.en-menu .vela-b small{display:none}
  .opciones{gap:4px}.opciones .tarjeta{padding:4px 10px;gap:9px}.opciones .tarjeta .ico{font-size:1.35rem}.opciones .tarjeta b{font-size:.9rem}
  .opciones .tarjeta .de{font-size:.76rem}.opciones .tarjeta .es{font-size:.64rem}.en-menu .portada p{display:none}.en-menu .pie small{display:none}}
@@ -252,3 +252,4 @@ body{font-family:"Segoe UI",system-ui,-apple-system,sans-serif;color:var(--tinta
 .btn.viejo{border:2px dashed #fff6;background:#0003;color:#ffffffb0}
 .btn.viejo.abierto{background:linear-gradient(135deg,#fff8ea,#ffe0a0);color:#5a0e14;border:2px solid var(--oro);animation:th-in .7s cubic-bezier(.2,1.4,.4,1)}
 .btn.viejo:disabled{cursor:not-allowed}
+.en-menu .portada h1{hyphens:manual;overflow-wrap:break-word;line-height:1.05;font-size:clamp(1rem,4.6vw,2.1rem)}.en-menu .portada{min-width:0;text-align:center}
