@@ -133,5 +133,33 @@ const Musica = (() => {
     } catch (_) { /* sin audio: solo el efecto visual */ }
   }
 
-  return { campanilla, armar, PISTAS, karaoke, karaokeEmpezar, karaokeAhora, karaokeParar };
+  // Victoria: fanfarria + estallidos de fuegos artificiales y aplausos de chispas
+  function victoria() {
+    if (!quiere()) return;
+    try {
+      preparar(); if (ctx.resume) ctx.resume();
+      const g = ctx.createGain(); g.gain.value = 0.55; g.connect(ctx.destination);
+      const t0 = ctx.currentTime + 0.05;
+      const trompeta = (f, t, d) => {
+        const filtro = ctx.createBiquadFilter(); filtro.type = "lowpass"; filtro.frequency.setValueAtTime(900, t); filtro.frequency.linearRampToValueAtTime(3200, t + 0.08);
+        const v = ctx.createGain(); v.gain.setValueAtTime(0.0001, t); v.gain.exponentialRampToValueAtTime(0.32, t + 0.04); v.gain.setValueAtTime(0.32, t + d - 0.1); v.gain.exponentialRampToValueAtTime(0.0001, t + d);
+        filtro.connect(v); v.connect(g);
+        [0, 5].forEach((cent) => { const o = ctx.createOscillator(); o.type = "sawtooth"; o.frequency.value = f; o.detune.value = cent; o.connect(filtro); o.start(t); o.stop(t + d + 0.05); });
+      };
+      // ¡Ta-ta-ta-TAAA! (do mayor)
+      [[523.25, 0, .16], [523.25, .18, .16], [659.25, .36, .16], [783.99, .54, .22], [659.25, .8, .14], [1046.5, .96, 1.1]].forEach(([f, dt, d]) => { trompeta(f, t0 + dt, d); if (dt >= .96) { trompeta(f / 2, t0 + dt, d); trompeta(f * 1.25 / 2, t0 + dt, d); } });
+      // fuegos artificiales: silbido + estallido de ruido
+      const ruido = ctx.createBuffer(1, ctx.sampleRate * 1.2, ctx.sampleRate), dat = ruido.getChannelData(0);
+      for (let i = 0; i < dat.length; i++) dat[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / dat.length, 2);
+      for (let k = 0; k < 8; k++) {
+        const t = t0 + 0.4 + k * 0.65 + Math.random() * 0.2;
+        const o = ctx.createOscillator(), vo = ctx.createGain(); o.type = "sine"; o.frequency.setValueAtTime(500, t); o.frequency.exponentialRampToValueAtTime(1800, t + 0.3);
+        vo.gain.setValueAtTime(0.0001, t); vo.gain.exponentialRampToValueAtTime(0.06, t + 0.05); vo.gain.exponentialRampToValueAtTime(0.0001, t + 0.3); o.connect(vo); vo.connect(g); o.start(t); o.stop(t + 0.35);
+        const n = ctx.createBufferSource(), f = ctx.createBiquadFilter(), vn = ctx.createGain(); n.buffer = ruido; f.type = "bandpass"; f.frequency.value = 600 + Math.random() * 1400; f.Q.value = 0.7;
+        vn.gain.value = 0.9; n.connect(f); f.connect(vn); vn.connect(g); n.start(t + 0.3);
+      }
+    } catch (_) { /* sin audio: solo el efecto visual */ }
+  }
+
+  return { victoria, campanilla, armar, PISTAS, karaoke, karaokeEmpezar, karaokeAhora, karaokeParar };
 })();

@@ -174,5 +174,5 @@ body{font-family:"Segoe UI",system-ui,-apple-system,sans-serif;color:var(--tinta
 @keyframes cel-b{0%{transform:scale(1)}30%{transform:scale(1.35);box-shadow:0 0 14px 4px #fff,0 0 22px 8px #ffd84d;z-index:3;position:relative}100%{transform:scale(1)}}
 .chispa{position:fixed;z-index:60;pointer-events:none;transform:translate(-50%,-50%);animation:chispa 1.4s ease-out forwards}
 @keyframes chispa{0%{opacity:1;transform:translate(-50%,-50%) scale(.4)}20%{opacity:1}100%{opacity:0;transform:translate(calc(-50% + var(--dx)),calc(-50% + var(--dy) + 60px)) rotate(var(--r)) scale(1)}}
-@media (prefers-reduced-motion:reduce){.chispa{display:none}.th.nueva,.cel.brilla{animation:none}}
+
 .th.vacio{background:#fff2;border:2px dashed #fff6;color:#fffc;box-shadow:none;font-size:.85rem}.th.vacio span{color:#fffc}

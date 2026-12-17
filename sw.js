@@ -1,6 +1,6 @@
 // Primero la red (las actualizaciones llegan solas); sin conexión, la copia guardada.
-const CACHE = "kreuzwort-v15";
-const ARCHIVOS = ["./", "index.html", "css/estilo.css", "icono.svg", "manifest.webmanifest", "js/datos.js", "js/adviento_datos.js", "js/adviento_es.js", "js/adviento_gram.js", "js/ayuda.js", "js/musica.js", "js/crucigrama.js", "js/adviento.js", "js/tannenbaum_datos.js", "js/karaoke.js", "js/app.js"];
+const CACHE = "kreuzwort-v17";
+const ARCHIVOS = ["./", "index.html", "css/estilo.css", "icono.svg", "manifest.webmanifest", "js/datos.js", "js/adviento_datos.js", "js/adviento_es.js", "js/adviento_gram.js", "js/ayuda.js", "js/musica.js", "js/victoria.js", "js/crucigrama.js", "js/adviento.js", "js/tannenbaum_datos.js", "js/karaoke.js", "js/app.js"];
 self.addEventListener("install", (e) => e.waitUntil(caches.open(CACHE).then((c) => c.addAll(ARCHIVOS)).then(() => self.skipWaiting())));
 self.addEventListener("activate", (e) => e.waitUntil(caches.keys().then((ks) => Promise.all(ks.filter((k) => k !== CACHE).map((k) => caches.delete(k)))).then(() => self.clients.claim())));
 self.addEventListener("fetch", (e) => {

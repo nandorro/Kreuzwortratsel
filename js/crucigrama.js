@@ -142,7 +142,7 @@ const Cruci = (() => {
       const rc = c.getBoundingClientRect();
       [...t].forEach((ch, j) => {
         const s = slotsInfo[antes + j]; if (!s) return;
-        const llegar = (() => { let hecho = false; return () => { if (hecho) return; hecho = true; s.el.textContent = ch; s.el.classList.add("puesta"); fin(); }; })();
+        const llegar = (() => { let hecho = false; return () => { if (hecho) return; hecho = true; s.el.textContent = ch; s.el.classList.add("puesta"); fin(!rapido); }; })();
         if (rapido) { llegar(); return; }
         const rs = s.el.getBoundingClientRect();
         const v = document.createElement("div"); v.className = "volando"; v.textContent = ch;
@@ -156,12 +156,13 @@ const Cruci = (() => {
         a.onfinish = fin2; setTimeout(fin2, 900);
       });
     }
-    function fin() {
+    function fin(celebrar) {
       if (slotsInfo.every((s) => s.el.classList.contains("puesta"))) {
         const f = el.querySelector("#fin"); f.hidden = false;
         f.innerHTML = `<p>🎄 <b>Fröhliche Weihnacht!</b> 🎄</p><button class="btn" id="otra">↻ Von vorn · Empezar de nuevo</button>`;
         const t = el.querySelector("#frase-es"); t.hidden = false; t.textContent = "🌐 " + D.frase_es;
         el.querySelector("#solucion").classList.add("completa");
+        if (celebrar && !f.dataset.celebrado) { f.dataset.celebrado = "1"; Victoria.lanzar(); Musica.victoria(); setTimeout(() => t.scrollIntoView({ block: "center", behavior: "smooth" }), 300); }
         f.querySelector("#otra").onclick = () => { if (confirm("Von vorn? · ¿Empezar de nuevo?")) montar(el, true); };
       }
     }
