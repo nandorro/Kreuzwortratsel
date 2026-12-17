@@ -12,7 +12,9 @@
   }
   function ruta() {
     window.scrollTo(0, 0);
+    if (location.hash === "" && localStorage.getItem("kw_seccion")) location.replace("#/" + localStorage.getItem("kw_seccion"));
     const h = location.hash.replace(/^#\/?/, "");
+    if (h === "cruci" || h === "adviento") localStorage.setItem("kw_seccion", h); else localStorage.removeItem("kw_seccion");
     if (h === "cruci") Cruci.montar(app);
     else if (h === "adviento") Adviento.montar(app);
     else menu();

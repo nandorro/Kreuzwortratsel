@@ -28,7 +28,7 @@ const Adviento = (() => {
     el.querySelector("#atras").onclick = () => { location.hash = "#/"; };
     el.querySelector("#b-ayuda").onclick = el.querySelector("#b-anleitung").onclick = () => Ayuda.abrir("adviento");
     const modal = el.querySelector("#modal"), papel = el.querySelector("#papel");
-    const cerrar = () => { modal.hidden = true; localStorage.removeItem("kw_puerta"); };
+    const cerrar = () => { modal.hidden = true; localStorage.removeItem("kw_puerta"); localStorage.removeItem("kw_trad"); };
     modal.addEventListener("pointerdown", (e) => { if (e.target === modal) cerrar(); });
     document.onkeydown = (e) => { if (e.key === "Escape") cerrar(); };
 
@@ -49,7 +49,8 @@ const Adviento = (() => {
         <button class="btn pq pista-btn" id="b-pista">💡 Hilfe · Pista</button>
         <div class="es-t" id="es-t" hidden>${(ES[d] || []).map((p) => `<p>${p}</p>`).join("")}</div>`;
       papel.querySelector(".cerrar").onclick = cerrar;
-      papel.querySelector("#b-pista").onclick = () => { const t = papel.querySelector("#es-t"); t.hidden = !t.hidden; };
+      const t = papel.querySelector("#es-t"); t.hidden = localStorage.getItem("kw_trad") !== String(d);
+      papel.querySelector("#b-pista").onclick = () => { t.hidden = !t.hidden; if (t.hidden) localStorage.removeItem("kw_trad"); else localStorage.setItem("kw_trad", d); };
       papel.scrollTop = 0; modal.hidden = false;
     }
     el.querySelectorAll(".puerta").forEach((b) => b.onclick = () => abrir(+b.dataset.d));

@@ -20,13 +20,18 @@ const esperar = (ms) => new Promise((r) => setTimeout(r, ms));
   // crucigrama
   localStorage.removeItem("kw_puerta");
   w = await cargar("../index.html#/cruci"); d = w.document;
-  const T = d.getElementById("tablero"), rc = T.getBoundingClientRect();
-  const ev = (type, r, c) => T.dispatchEvent(new w.PointerEvent(type, { bubbles: true, pointerId: 1, clientX: rc.left + (c + .5) * rc.width / 17, clientY: rc.top + (r + .5) * rc.height / 17 }));
+  let T = d.getElementById("tablero"), rc = T.getBoundingClientRect();
+  const ev = (type, r, c) => d.getElementById("tablero").dispatchEvent(new w.PointerEvent(type, { bubbles: true, pointerId: 1, clientX: rc.left + (c + .5) * rc.width / 17, clientY: rc.top + (r + .5) * rc.height / 17 }));
   // pista: letra
   d.querySelector('#palabras li[data-i="0"]').click();
   d.getElementById("h-letra").click(); d.getElementById("h-letra").click();
   log.push("letras de pista: " + d.querySelectorAll(".cel.pista").length + ", traduccion visible FERIEN: " + d.querySelector('#palabras li[data-i="0"]').classList.contains("trad"));
   d.getElementById("h-trad").click(); log.push("todas traducidas: " + d.querySelectorAll("#palabras li.trad").length);
+  w = await cargar("../index.html#/cruci"); d = w.document;
+  log.push("tras refrescar con pistas: letras=" + d.querySelectorAll(".cel.pista").length + ", traducidas=" + d.querySelectorAll("#palabras li.trad").length + ", elegida=" + !!d.querySelector("#palabras li.elegida"));
+  log.push("pistas de musica: " + w.document.querySelectorAll("#lista-musica .mpista").length);
+  w = await cargar("../index.html#/cruci"); d = w.document;
+  const T2 = d.getElementById("tablero");
   // encontrar FERIEN (col 0, fila 5 hacia arriba)
   ev("pointerdown", 5, 0); ev("pointermove", 0, 0); ev("pointerup", 0, 0);
   log.push("encontradas: " + d.getElementById("cont").textContent + ", pistas restantes: " + d.querySelectorAll(".cel.pista").length);

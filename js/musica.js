@@ -2,9 +2,21 @@
 // No hay ficheros de audio: funciona sin conexión.
 const Musica = (() => {
   const N = { C4: 261.63, D4: 293.66, E4: 329.63, F4: 349.23, G4: 392, A4: 440, B4: 493.88,
-    C5: 523.25, D5: 587.33, E5: 659.25, F5: 698.46, G5: 783.99 };
+    Bb4: 466.16, C5: 523.25, D5: 587.33, E5: 659.25, F5: 698.46, G5: 783.99 };
   // notas: [nota, duración]; "unidad" = segundos por unidad de duración
   const PISTAS = [
+    // O Tannenbaum (melodía popular alemana, fa mayor, 3/4). Duración en semicorcheas; "R" = silencio.
+    // Notas comprobadas con una partitura y un MIDI de ingeb.org / de.wikisource.org
+    { nombre: "O Tannenbaum", unidad: 0.15, notas: (() => {
+      const A = [["C4",2],
+        ["F4",3],["F4",1],["F4",6],["G4",2], ["A4",3],["A4",1],["A4",6],["A4",2],
+        ["G4",2],["A4",2],["Bb4",4],["E4",4], ["G4",4],["F4",4],["R",2],["C5",2]];
+      const B = [["C5",2],["A4",2],["D5",6],["C5",2], ["C5",3],["Bb4",1],["Bb4",6],["Bb4",2],
+        ["Bb4",2],["G4",2],["C5",6],["Bb4",2], ["Bb4",3],["A4",1],["A4",4],["R",2],["C4",2]];
+      const fin = [["F4",3],["F4",1],["F4",6],["G4",2], ["A4",3],["A4",1],["A4",6],["A4",2],
+        ["G4",2],["A4",2],["Bb4",4],["E4",4], ["G4",4],["F4",10]];
+      return [...A, ...B, ...fin];
+    })() },
     { nombre: "Stille Nacht", unidad: 0.36, notas: [
       ["G4",3],["A4",1],["G4",2],["E4",6],["G4",3],["A4",1],["G4",2],["E4",6],
       ["D5",4],["D5",2],["B4",6],["C5",4],["C5",2],["G4",6],
@@ -25,7 +37,7 @@ const Musica = (() => {
       ["E4",1],["E4",1],["E4",2],["E4",1],["E4",1],["E4",2],["E4",1],["G4",1],["C4",1.5],["D4",.5],["E4",4],
       ["F4",1],["F4",1],["F4",1.5],["F4",.5],["F4",1],["E4",1],["E4",1],["E4",.5],["E4",.5],["G4",1],["G4",1],["F4",1],["D4",1],["C4",4]] },
   ];
-  let ctx = null, salida = null, temporizador = null, sonando = false, pista = Math.max(0, +localStorage.getItem("kw_pista") || 0) % PISTAS.length;
+  let ctx = null, salida = null, temporizador = null, sonando = false, pista = Math.max(0, PISTAS.findIndex((x) => x.nombre === localStorage.getItem("kw_pista_n")));
   const quiere = () => localStorage.getItem("kw_musica") !== "off";
 
   function preparar() {
@@ -53,9 +65,9 @@ const Musica = (() => {
     if (!sonando) return;
     const p = PISTAS[pista];
     let t = ctx.currentTime + 0.1;
-    p.notas.forEach(([n, d]) => { nota(N[n], t, d * p.unidad); t += d * p.unidad; });
+    p.notas.forEach(([n, d]) => { if (n !== "R") nota(N[n], t, d * p.unidad); t += d * p.unidad; });
     const total = (t - ctx.currentTime) + 2.5;
-    temporizador = setTimeout(() => { pista = (pista + 1) % PISTAS.length; localStorage.setItem("kw_pista", pista); reflejar(); tocar(); }, total * 1000);
+    temporizador = setTimeout(() => { pista = (pista + 1) % PISTAS.length; localStorage.setItem("kw_pista_n", PISTAS[pista].nombre); reflejar(); tocar(); }, total * 1000);
   }
   function reflejar() {
     const b = document.getElementById("btn-musica");
@@ -70,7 +82,7 @@ const Musica = (() => {
   function parar() { sonando = false; clearTimeout(temporizador); if (ctx) { ctx.close(); ctx = null; } reflejar(); }
   function elegir(i) {
     if (i < 0) { if (sonando) { localStorage.setItem("kw_musica", "off"); parar(); } else { localStorage.setItem("kw_musica", "on"); iniciar(); } return; }
-    localStorage.setItem("kw_musica", "on"); localStorage.setItem("kw_pista", i);
+    localStorage.setItem("kw_musica", "on"); localStorage.setItem("kw_pista_n", PISTAS[i].nombre);
     if (sonando) parar();
     pista = i; iniciar();
   }

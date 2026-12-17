@@ -81,7 +81,7 @@ const Cruci = (() => {
 
     const guardar = () => {
       const h = {}; hallada.forEach((v, i) => { if (v) h[i] = ubic[i].length ? hCeldas[i] : []; });
-      localStorage.setItem(GUARDA, JSON.stringify({ h, p: [...puestas] }));
+      localStorage.setItem(GUARDA, JSON.stringify({ h, p: [...puestas], pi: pistaN, vt: verTodas, vu: [...verUna], el: elegida }));
     };
     const hCeldas = {};
     const pintarSel = () => { cel.forEach((c) => c.classList.remove("sel")); sel.forEach(([r, c]) => cel[r * C + c].classList.add("sel")); };
@@ -153,20 +153,20 @@ const Cruci = (() => {
       if (hallada[i]) return;
       elegida = elegida === i ? null : i;
       lista.querySelectorAll("li").forEach((x) => x.classList.toggle("elegida", +x.dataset.i === elegida));
-      if (elegida !== null) verUna.add(i); mostrarTrad();
+      if (elegida !== null) verUna.add(i); mostrarTrad(); guardar();
     });
     const alt = (id) => { const p = el.querySelector("#panel-hilfe"); if (id === "panel") p.hidden = !p.hidden; };
     el.querySelector("#b-hilfe").onclick = () => alt("panel");
     el.querySelector("#b-anleitung").onclick = () => Ayuda.abrir("cruci");
     el.querySelector("#b-ayuda").onclick = () => Ayuda.abrir("cruci");
-    el.querySelector("#h-trad").onclick = () => { verTodas = !verTodas; el.querySelector("#lista").open = true; mostrarTrad(); };
+    el.querySelector("#h-trad").onclick = () => { verTodas = !verTodas; el.querySelector("#lista").open = true; mostrarTrad(); guardar(); };
     el.querySelector("#h-letra").onclick = () => {
       if (terminado) return;
       let i = elegida !== null && !hallada[elegida] ? elegida : hallada.findIndex((h) => !h);
       if (i < 0) return;
       const n = pistaN[i] || 0, cs = ubic[i];
       if (n < cs.length) { cel[cs[n]].classList.add("pista"); pistaN[i] = n + 1; }
-      verUna.add(i); mostrarTrad();
+      verUna.add(i); elegida = i; mostrarTrad(); guardar();
       lista.querySelectorAll("li").forEach((x) => x.classList.toggle("elegida", +x.dataset.i === i));
       cel[cs[Math.min(n, cs.length - 1)]].scrollIntoView({ block: "nearest", behavior: "smooth" });
     };
@@ -208,6 +208,11 @@ const Cruci = (() => {
     // --- restaurar el progreso guardado ---
     Object.entries(guardado.h || {}).forEach(([i, cs]) => { if (cs && cs.length) marcar(+i, cs, true); });
     if (terminado) [...puestas].forEach((k) => colocar(k, true));
+    else Object.entries(guardado.pi || {}).forEach(([i, n]) => { if (!hallada[i]) { pistaN[i] = n; ubic[i].slice(0, n).forEach((k) => cel[k].classList.add("pista")); } });
+    verTodas = !!guardado.vt; (guardado.vu || []).forEach((i) => verUna.add(i));
+    if (guardado.el != null && !hallada[guardado.el]) { elegida = guardado.el; lista.querySelector(`li[data-i="${elegida}"]`).classList.add("elegida"); }
+    if (verTodas) el.querySelector("#lista").open = !terminado;
+    mostrarTrad();
   }
   return { montar, filas, ubic };
 })();
