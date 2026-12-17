@@ -48,7 +48,7 @@ const Cruci = (() => {
       <div class="barra"><button class="atras" id="atras">← Menü</button><h2>Kreuzworträtsel</h2>
         <button class="ico-btn" id="b-ayuda" title="Anleitung / Instrucciones">❓</button><span class="cont" id="cont">0 / 22</span></div>
       <p class="instr" id="instr">Finde <b>22 Wörter</b> · Encuentra 22 palabras. Wische mit dem Finger oder tippe die Buchstaben an.</p>
-      <div class="acciones"><button class="btn pq" id="b-hilfe">💡 Hilfe · Pista</button><button class="btn pq claro" id="b-anleitung">❓ Anleitung · Instrucciones</button><div class="th vacio" id="th" aria-live="polite">🎄 <span>Hier erscheint die Übersetzung · Aquí aparece la traducción</span></div></div>
+      <div class="acciones"><button class="btn pq" id="b-hilfe">💡 Hilfe · Pista</button><button class="btn pq claro" id="b-anleitung">❓ Anleitung · Instrucciones</button><button class="btn pq reset" id="b-reset">↺ Reset</button><div class="th vacio" id="th" aria-live="polite">🎄 <span>Hier erscheint die Übersetzung · Aquí aparece la traducción</span></div></div>
       <div class="panel-hilfe" id="panel-hilfe" hidden>
         <p>Hilfe · Pista</p>
         <button class="btn pq" id="h-trad">🌐 Wörter auf Spanisch · Traducir palabras</button>
@@ -179,6 +179,7 @@ const Cruci = (() => {
     const alt = (id) => { const p = el.querySelector("#panel-hilfe"); if (id === "panel") p.hidden = !p.hidden; };
     el.querySelector("#b-hilfe").onclick = () => alt("panel");
     el.querySelector("#b-anleitung").onclick = () => Ayuda.abrir("cruci");
+    el.querySelector("#b-reset").onclick = () => { if (confirm("Alles von vorn? · ¿Borrar el progreso y empezar de nuevo?")) montar(el, true); };
     el.querySelector("#b-ayuda").onclick = () => Ayuda.abrir("cruci");
     el.querySelector("#h-trad").onclick = (ev) => { verTodas = !verTodas; Victoria.pulsar(ev.currentTarget, verTodas); el.querySelector("#lista").open = true; mostrarTrad(); guardar(); };
     el.querySelector("#h-letra").onclick = () => {

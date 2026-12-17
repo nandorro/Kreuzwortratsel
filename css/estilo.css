@@ -190,3 +190,4 @@ body{font-family:"Segoe UI",system-ui,-apple-system,sans-serif;color:var(--tinta
 .fin-cal[hidden]{display:none}
 
 .musica.sonido{top:calc(60px + env(safe-area-inset-top))}
+.btn.reset{background:#fff2;color:#fff;border:2px solid #fff6}

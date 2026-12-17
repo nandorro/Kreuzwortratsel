@@ -22,12 +22,16 @@ const Adviento = (() => {
         <button class="ico-btn" id="b-ayuda" title="Anleitung / Instrucciones">❓</button><span class="cont" id="cont">${hechas.size} / 24</span></div>
       <p class="instr">Dezember 2026 · Tippe auf eine Zahl. Cada día se abre una puerta nueva.</p>
       <div class="fin-cal" id="fin-cal" hidden>🎉 <b>Alle 24 Türen geöffnet! Frohe Weihnachten!</b> · ¡Las 24 puertas abiertas! ¡Feliz Navidad!</div>
-      <div class="acciones"><button class="btn pq claro" id="b-anleitung">❓ Anleitung · Instrucciones</button></div>
+      <div class="acciones"><button class="btn pq claro" id="b-anleitung">❓ Anleitung · Instrucciones</button><button class="btn pq reset" id="b-reset">↺ Reset</button></div>
       <div class="mes"><div class="semana">${["Mo", "Di", "Mi", "Do", "Fr", "Sa", "So"].map((s) => `<b>${s}</b>`).join("")}</div>
         <div class="dias">${cel}</div></div>
       <div class="modal" id="modal" hidden><div class="papel" id="papel" role="dialog" aria-modal="true"></div></div>`;
     el.querySelector("#atras").onclick = () => { location.hash = "#/"; };
     el.querySelector("#b-ayuda").onclick = el.querySelector("#b-anleitung").onclick = () => Ayuda.abrir("adviento");
+    el.querySelector("#b-reset").onclick = () => {
+      if (!confirm("Alle Türen wieder schließen? · ¿Cerrar todas las puertas y empezar de nuevo?")) return;
+      ["kw_abiertas", "kw_puerta", "kw_trad", "kw_cal_fin"].forEach((k) => localStorage.removeItem(k)); montar(el);
+    };
     const modal = el.querySelector("#modal"), papel = el.querySelector("#papel");
     const cerrar = () => { modal.hidden = true; localStorage.removeItem("kw_puerta"); localStorage.removeItem("kw_trad"); };
     modal.addEventListener("pointerdown", (e) => { if (e.target === modal) cerrar(); });
