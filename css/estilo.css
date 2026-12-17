@@ -34,7 +34,7 @@ body{font-family:"Segoe UI",system-ui,-apple-system,sans-serif;color:var(--tinta
 /* sopa de letras */
 .juego{display:grid;gap:12px;grid-template-columns:minmax(0,1fr);align-items:start}
 @media (min-width:900px){.juego{grid-template-columns:minmax(0,auto) minmax(0,1fr)}.col-tablero{width:min(calc(100vh - 150px),640px)}}
-.tablero{display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr));gap:2px;background:#3a2a1a;padding:3px;border-radius:10px;touch-action:none;user-select:none;-webkit-user-select:none;
+.tablero{display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr));gap:2px;background:#3a2a1a;padding:3px;border-radius:10px;touch-action:pinch-zoom;user-select:none;-webkit-user-select:none;
   width:100%;max-width:640px;margin:0 auto;box-shadow:0 8px 24px #0006}
 .tablero.mal{animation:tiembla .3s}
 @keyframes tiembla{25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
