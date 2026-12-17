@@ -39,6 +39,7 @@ const Musica = (() => {
   ];
   let ctx = null, salida = null, temporizador = null, sonando = false, pista = Math.max(0, PISTAS.findIndex((x) => x.nombre === localStorage.getItem("kw_pista_n")));
   const quiere = () => localStorage.getItem("kw_musica") !== "off";
+  const efectosOn = () => localStorage.getItem("kw_efectos") !== "off";
 
   function preparar() {
     if (ctx) return;
@@ -92,6 +93,10 @@ const Musica = (() => {
     panel.addEventListener("click", (e) => { const b = e.target.closest("button[data-i]"); if (b) { elegir(+b.dataset.i); panel.hidden = true; } });
     document.addEventListener("pointerdown", (e) => { if (!panel.hidden && !e.target.closest("#panel-musica,#btn-musica")) panel.hidden = true; });
     reflejar();
+    const sp = document.getElementById("btn-sonido");
+    const reflejarSp = () => { sp.textContent = efectosOn() ? "🔊" : "🔇"; sp.setAttribute("aria-pressed", efectosOn()); sp.title = efectosOn() ? "Effekte an · Efectos on" : "Effekte aus · Efectos off"; };
+    sp.onclick = () => { localStorage.setItem("kw_efectos", efectosOn() ? "off" : "on"); reflejarSp(); if (efectosOn()) clic(true); };
+    reflejarSp();
     const primero = () => { if (quiere() && !sonando && !enKaraoke) iniciar(); };
     document.addEventListener("pointerdown", primero, { once: true });
     document.addEventListener("keydown", primero, { once: true });
@@ -116,7 +121,7 @@ const Musica = (() => {
   function karaokeParar() { if (ctx && !sonando) { ctx.close(); ctx = null; } }
   // Campanillas de trineo al encontrar una palabra (suenan aunque la música esté parada, salvo que esté en "off")
   function campanilla() {
-    if (!quiere()) return;
+    if (!efectosOn()) return;
     try {
       preparar(); if (ctx.resume) ctx.resume();
       const g = ctx.createGain(); g.gain.value = 0.5; g.connect(ctx.destination);
@@ -135,7 +140,7 @@ const Musica = (() => {
 
   // Victoria: fanfarria + estallidos de fuegos artificiales y aplausos de chispas
   function victoria() {
-    if (!quiere()) return;
+    if (!efectosOn()) return;
     try {
       preparar(); if (ctx.resume) ctx.resume();
       const g = ctx.createGain(); g.gain.value = 0.55; g.connect(ctx.destination);
@@ -163,7 +168,7 @@ const Musica = (() => {
 
   // Pulsar un botón: "pop" al activar (sube) y más grave al desactivar (baja)
   function clic(on) {
-    if (!quiere()) return;
+    if (!efectosOn()) return;
     try {
       preparar(); if (ctx.resume) ctx.resume();
       const t = ctx.currentTime + 0.01, o = ctx.createOscillator(), v = ctx.createGain();
