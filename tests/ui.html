@@ -2,7 +2,7 @@
 <pre id="out">...</pre>
 <script>
 const f = document.getElementById("f");
-f.onload = async () => {
+f.onload = async () => { f.onload = null;
   const w = f.contentWindow, d = w.document, log = [];
   const T = d.getElementById("tablero"); const rc = T.getBoundingClientRect(); const n = 17;
   const ev = (type, r, c, id) => T.dispatchEvent(new w.PointerEvent(type, { bubbles: true, pointerId: 1, clientX: rc.left + (c + .5) * rc.width / n, clientY: rc.top + (r + .5) * rc.height / n }));
@@ -33,6 +33,10 @@ f.onload = async () => {
   const frase = [...d.querySelectorAll(".linea-frase")].map((l) => [...l.children].map((g) => g.textContent).join(" ")).join(" | ");
   log.push("frase: " + frase);
   log.push("usadas: " + d.querySelectorAll(".usada").length); log.push("fin visible: " + !d.getElementById("fin").hidden);
+  // refrescar: debe conservar las 22 palabras y las letras puestas
+  await new Promise((ok) => { f.onload = ok; f.src = "../index.html?v=2#/cruci"; });
+  const d2 = f.contentWindow.document;
+  log.push("tras refrescar: " + d2.getElementById("cont").textContent + ", slots puestos: " + d2.querySelectorAll(".slot.puesta").length + "/" + d2.querySelectorAll(".slot").length + ", traduccion final visible: " + !d2.getElementById("frase-es").hidden);
   document.getElementById("out").textContent = "RESULTADO\n" + log.join("\n");
 };
 </script>

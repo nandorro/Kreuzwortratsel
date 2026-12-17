@@ -1,0 +1,38 @@
+<!DOCTYPE html><meta charset="utf-8"><body><iframe id="f" style="width:700px;height:1400px"></iframe><pre id="out">...</pre>
+<script>
+const f = document.getElementById("f"), log = [];
+let n = 0; const cargar = (url) => new Promise((ok) => { f.onload = () => ok(f.contentWindow); f.src = url.replace("index.html?", "index.html?v=" + (++n) + "&").replace(/index\.html#/, "index.html?v=" + (++n) + "#"); });
+const esperar = (ms) => new Promise((r) => setTimeout(r, ms));
+(async () => { try {
+  localStorage.clear();
+  let w = await cargar("../index.html?hoy=2026-12-17#/adviento"); let d = w.document;
+  const cerradas = [...d.querySelectorAll(".dia.cerrada")].map((b) => b.dataset.d);
+  log.push("cerradas el 17: " + cerradas.join(","));
+  d.querySelector('.dia[data-d="18"]').click(); log.push("18 cerrada muestra: " + d.getElementById("papel").textContent.slice(0, 40).replace(/\s+/g, " "));
+  d.querySelector(".cerrar").click();
+  d.querySelector('.dia[data-d="10"]').click(); log.push("10: " + d.querySelector("#papel h3").textContent);
+  d.getElementById("b-pista").click(); log.push("traduccion visible: " + !d.getElementById("es-t").hidden + " -> " + d.getElementById("es-t").textContent.slice(0, 40));
+  // refrescar
+  w = await cargar("../index.html?hoy=2026-12-17#/adviento"); d = w.document; await esperar(200);
+  log.push("tras refrescar: puerta abierta=" + !d.getElementById("modal").hidden + ", marcadas=" + d.querySelectorAll(".dia.abierta").length);
+  w = await cargar("../index.html?hoy=2026-12-24#/adviento"); d = w.document; d.querySelector(".cerrar") && 0;
+  d.querySelector('.dia[data-d="24"]').click(); log.push("24: " + d.querySelector("#papel h3").textContent + " | cerradas=" + d.querySelectorAll(".dia.cerrada").length);
+  // crucigrama
+  localStorage.removeItem("kw_puerta");
+  w = await cargar("../index.html#/cruci"); d = w.document;
+  const T = d.getElementById("tablero"), rc = T.getBoundingClientRect();
+  const ev = (type, r, c) => T.dispatchEvent(new w.PointerEvent(type, { bubbles: true, pointerId: 1, clientX: rc.left + (c + .5) * rc.width / 17, clientY: rc.top + (r + .5) * rc.height / 17 }));
+  // pista: letra
+  d.querySelector('#palabras li[data-i="0"]').click();
+  d.getElementById("h-letra").click(); d.getElementById("h-letra").click();
+  log.push("letras de pista: " + d.querySelectorAll(".cel.pista").length + ", traduccion visible FERIEN: " + d.querySelector('#palabras li[data-i="0"]').classList.contains("trad"));
+  d.getElementById("h-trad").click(); log.push("todas traducidas: " + d.querySelectorAll("#palabras li.trad").length);
+  // encontrar FERIEN (col 0, fila 5 hacia arriba)
+  ev("pointerdown", 5, 0); ev("pointermove", 0, 0); ev("pointerup", 0, 0);
+  log.push("encontradas: " + d.getElementById("cont").textContent + ", pistas restantes: " + d.querySelectorAll(".cel.pista").length);
+  w = await cargar("../index.html#/cruci"); d = w.document;
+  log.push("tras refrescar: " + d.getElementById("cont").textContent + ", FERIEN ok=" + d.querySelector('#palabras li[data-i="0"]').classList.contains("ok"));
+  } catch (e) { log.push("ERROR " + e.stack); }
+  document.getElementById("out").textContent = "RESULTADO\n" + log.join("\n");
+})();
+</script>

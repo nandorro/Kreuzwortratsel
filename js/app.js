@@ -7,7 +7,7 @@
       <a class="tarjeta" href="#/cruci"><span class="ico">🔤</span><span><b>1 · Kreuzworträtsel</b><br>
         <small>Sopa de letras: encuentra 22 palabras de Navidad y descubre la frase escondida.</small></span></a>
       <a class="tarjeta roja" href="#/adviento"><span class="ico">🎁</span><span><b>2 · Adventskalender</b><br>
-        <small>Diciembre en un calendario: toca un número y lee el microrrelato de detrás.</small></span></a>
+        <small>Diciembre en un calendario: cada día se abre una puerta nueva con un cuento. El 24, la historia de Jesús.</small></span></a>
       <p class="pie">Frohe Weihnachten! 🎄</p>`;
   }
   function ruta() {
@@ -18,7 +18,6 @@
     else menu();
   }
   window.addEventListener("hashchange", ruta);
-  document.getElementById("btn-musica").onclick = () => Musica.alternar();
   Musica.armar();
   ruta();
   // nieve decorativa (ligera)

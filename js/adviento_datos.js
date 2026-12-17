@@ -20,8 +20,8 @@ window.ADVIENTO = {
     "Manchmal habe ich den Eindruck, dass ich viele Ziele erreicht und viele Erlebnisse verpasst habe. Auf jeden Fall habe ich niemals die Hoffnung verloren.",
     "Hoffentlich sprechen wir in einigen Jahren wieder."] },
   5: { titulo: "", color: "verde", texto: [
-    "Als wir am Heiligen Abend mit der Familie waren, ist das Lichtkleider ausgefallen. Deshalb waren wir zusammen im der Garten.",
-    "Wir fanden ein kleines und hungrigen Reinter neben den Lichtkabels. Wir ernährten es und danach kommt das Licht zurück.",
+    "Als wir am Heiligen Abend mit der Familie waren, ist das Licht leider ausgefallen. Deshalb waren wir zusammen im der Garten.",
+    "Wir fanden ein kleines und hungrigen Rentier neben den Lichtkabels. Wir ernährten es und danach kommt das Licht zurück.",
     "Wie magisch!!"] },
   6: { titulo: "Die Zauberuhr", color: "rot", texto: [
     "Peter sucht ein Geschenk für seine Mutter. Er wünscht etwas besonders und nicht sehr teuer. Er geht zum Flohmarkt und kauft eine Uhr.",
@@ -42,7 +42,7 @@ window.ADVIENTO = {
     "Ihre Anna",
     "Leider wurde der Brief nie geschickt."] },
   10: { titulo: "Das Geheimnis des alten Briefs", color: "rot", texto: [
-    "Ima bummelte auf dem Weihnachtsmarkt mit dem Foto ihrer Oma herum, vor langem dort aufgenommen. „Glühwein, bitte“, bestellte sie, bevor sie einen alten Brief auf dem Boden fand.",
+    "Ina bummelte auf dem Weihnachtsmarkt mit dem Foto ihrer Oma herum, vor langem dort aufgenommen. „Glühwein, bitte“, bestellte sie, bevor sie einen alten Brief auf dem Boden fand.",
     "„Für meine Oma 1975“ stand darauf. Aufgeregt öffnete sie den Umschlag: „Wer das liest, geht zum Nordpol“. Gleich wurde sie eine Weihnachtselfe für immer."] },
   11: { titulo: "", color: "rot", texto: [
     "In einer dunklen und düsteren Nacht. Ohne beobachtbare Sterne, war ich allein zuhause. Aus Langeweile öffnete ich einen staubigen Schrank. Drinnen fand ich einen alten Brief und aufgrund meiner Neugier las ich seinen Inhalt:",
@@ -56,12 +56,12 @@ window.ADVIENTO = {
     "In meinem Gymnasium gibt es einen Weihnachtsflohmarkt. Dort stehen eine Krippe und ein Weihnachtsbaum. Einige Schüler singen Weihnachtslieder. Man kann auch Plätzchen und Kekse kaufen.",
     "Alles ist sehr schön. Am Ende kaufe ich drei Kekse. Für meine Familie bleibt leider nur noch einer übrig!"] },
   14: { titulo: "", color: "verde", texto: [
-    "Eine Familie fliegt zu Weihnachten in ihre Heimatland. Dort gibt es keine Autos, deshalb fahren sie mit Esselkarren.",
+    "Eine Familie fliegt zu Weihnachten in ihre Heimatland. Dort gibt es keine Autos, deshalb fahren sie mit Eselkarren.",
     "Zu ihrer Überraschung erfahren sie, dass ihr neuer Nachbar der Pilot ihres Flugzeuges ist. Noch erstaunlicher: Er ist vor ihnen angekommen. Wie komisch!",
     "Die Geschenke liegen schon unter dem Weihnachtsbaum."] },
   15: { titulo: "Magische Zeit", color: "rot", premio: "Siegerteam · Kategorie A · „Das Geschenk vom Flohmarkt“", texto: [
-    "Ich gehe zurück in meine Stadt, nach fünf Jahren. Ich erinnere mich an den Schee und den Fluss. Hier haben wir uns kennengelernt. Dann endete alles.",
-    "Jetzt ist Weihnachten. Ich bin auf dem Flohmarket und habe eine Geschenkbox erhalten aber sie ist leer. Ich hebe den Blick.",
+    "Ich gehe zurück in meine Stadt, nach fünf Jahren. Ich erinnere mich an den Schnee und den Fluss. Hier haben wir uns kennengelernt. Dann endete alles.",
+    "Jetzt ist Weihnachten. Ich bin auf dem Flohmarkt und habe eine Geschenkbox erhalten aber sie ist leer. Ich hebe den Blick.",
     "Und da bist du."] },
   16: { titulo: "Geschenk für meine Schwester!", color: "verde", texto: [
     "✦ Guten Morgen Mama! Wie geht’s?",
@@ -70,9 +70,9 @@ window.ADVIENTO = {
     "– Gute Idee!",
     "✦ Wunderbar, danke! Bis bald Mama!"] },
   17: { titulo: "", color: "rot", texto: [
-    "Wir finden in eine […] Weihnachten am Numberg. In eine sehr Schönes klein haus. Es ist 16:00, und wir sind meine mutter und mein Vater zusammen.",
-    "Wir hätte gern lebkuhen preparier für meine liebungs Oma.",
-    "Als wir haben so einfach zeit wir mussen sind schneller. Dieses lebkuchen sind so wichtig für meine Oma. Die überasdrung ist essen zusammen bei familie und haben sie eine schönes abend für meine Oma."] },
+    "Wir finden in eine […] Weihnachten am Nürnberg. In eine sehr Schönes klein Haus. Es ist 16:00, und wir sind meine Mutter und mein Vater zusammen.",
+    "Wir hätte gern Lebkuchen präparieren für meine Lieblings Oma.",
+    "Als wir haben so einfach Zeit wir müssen sind schneller. Dieses Lebkuchen sind so wichtig für meine Oma. Die Überraschung ist essen zusammen bei Familie und haben sie eine schönes Abend für meine Oma."] },
   18: { titulo: "Das Weihnachtslicht", color: "verde", texto: [
     "Ich habe meine Freundin getroffen. Sie hat nach einer Weihnachtsdekoration gesucht. Wir sind zum Flohmarkt gegangen. Dort haben wir einen Glühwein zusammen getrunken.",
     "Plötzlich haben wir ihren Lieblingsschmuck an einem Weihnachtsstand gesehen. Das war eine heller Stern. Sie hat ihn gekauft. Sie schenkte ihn ihrer Mutter.",
@@ -86,5 +86,22 @@ window.ADVIENTO = {
     "Moritz versucht einen Keks zu stehlen in einer Bäckerei auf dem Flohmarkt. Die Bäckerin sieht Moritz. Er ist traurig und sagt: „Entschuldigung.“",
     "Die Bäckerin lädt Moritz zu ihr ein. Sie sagt: „Meine Familie und ich backen lecker Kekse.“ „Du bist eingeladen.“",
     "Jetzt feiert Moritz Weihnachten mit der Bäckerin und ihrer Familie jedes Jahr."] },
-  // 21, 22, 23 y 24: en las fotos la puerta está cerrada y no se ve el texto de detrás.
+  // 21 a 24: en la foto la puerta estaba cerrada; son cuentos nuevos escritos para estas puertas (nuevo = true).
+  21: { titulo: "Der kleine Stern", color: "rot", nuevo: true, texto: [
+    "Heute ist der kürzeste Tag des Jahres. Mia sitzt am Fenster. Draußen ist es schon dunkel. Sie ist traurig, denn ihr Opa wohnt weit weg.",
+    "Plötzlich sieht sie einen kleinen Stern. Er blinkt zweimal. Mia macht ihr Handy an. Der Opa ruft an! „Ich sehe denselben Stern“, sagt er. „Wir sind nicht allein.“",
+    "Mia lächelt. Jetzt hat sie zwei Lichter: den Stern am Himmel und die Stimme von Opa."] },
+  22: { titulo: "Eine offene Tür", color: "verde", nuevo: true, texto: [
+    "Herr Yilmaz wohnt allein im dritten Stock. Er hat keinen Baum und keine Geschenke. Im Treppenhaus riecht es nach Zimt. Die Kinder von nebenan backen Kekse.",
+    "Sie klingeln und fragen: „Haben Sie Hunger?“ Herr Yilmaz lacht zum ersten Mal seit Wochen. Bald sitzen alle am Tisch: Familie Weber, zwei Studenten aus Spanien und Herr Yilmaz. Jemand spielt Gitarre.",
+    "Das Haus ist plötzlich ganz warm. Eine Tür ist offen, und niemand ist mehr allein."] },
+  23: { titulo: "Der Brief an das Christkind", color: "rot", nuevo: true, texto: [
+    "Lena ist acht. Sie schreibt einen Brief an das Christkind. Sie wünscht sich keine Puppe und kein Spiel. Sie schreibt: „Liebes Christkind, mein Bruder Tim ist krank und liegt im Krankenhaus. Bitte lass ihn zu Weihnachten nach Hause kommen.“",
+    "Lena legt den Brief auf das Fensterbrett. In der Nacht schneit es leise. Am Morgen ruft die Mama an: „Der Arzt sagt: Tim darf nach Hause!“ Lena weint vor Freude.",
+    "Der Brief liegt noch auf dem Fensterbrett. Auf dem Papier glitzert ein kleiner Schneestern."] },
+  24: { titulo: "Die Heilige Nacht – heute", color: "verde", nuevo: true, texto: [
+    "Maria und Josef wohnen in einem kleinen Dorf. Ein neues Gesetz sagt: Alle Menschen müssen sich in ihrer Heimatstadt melden. Also fahren sie nach Bethlehem, obwohl Maria ein Baby erwartet. Im Zug ist kein Platz frei. In Bethlehem zeigt die Hotel-App überall: „Ausgebucht“.",
+    "Ein freundlicher Mann an der Tankstelle sagt: „Hinter dem Haus gibt es einen alten Stall.“ Dort kommt in der Nacht ein Kind zur Welt. Maria legt es in eine Futterkrippe, mit Stroh und einer warmen Decke.",
+    "Auf einem Feld hüten Hirten ihre Schafe. Plötzlich leuchtet der Himmel, und auf allen Handys steht die gleiche Nachricht: „Fürchtet euch nicht! Heute ist euch ein Retter geboren.“ Die Hirten laufen zum Stall. Auch drei Forscher aus dem Osten kommen. Sie folgen einem hellen Stern und bringen Gold, Weihrauch und Myrrhe.",
+    "Das Kind heißt Jesus. Es hat kein Zimmer, kein Bett und kein Geld. Aber es bringt Frieden und Hoffnung für alle Menschen. Frohe Weihnachten!"] },
 };

@@ -7,9 +7,11 @@ Web estática (HTML, CSS y JavaScript) con dos apartados de Navidad en alemán:
    ocupan su sitio (de arriba abajo y de izquierda a derecha) y revelan la frase escondida.
 2. **Adventskalender**: diciembre de 2026 en forma de calendario; al tocar un número se lee el microrrelato de detrás.
 
-Música de fondo: «Stille Nacht» sintetizada con Web Audio (sin ficheros de audio). Botón 🔔 arriba a la derecha.
+Música de fondo: 3 villancicos sintetizados con Web Audio (Stille Nacht, Morgen kommt der Weihnachtsmann, Jingle Bells); botón 🔔 arriba a la derecha para elegir o silenciar.
+Botones **❓ Anleitung · Instrucciones** (alemán A1 y español) y **💡 Hilfe · Pista** (traducir palabras, iluminar una letra; en el calendario, el cuento en español).
+El calendario abre cada puerta en su día (para probar otro día: `?hoy=2026-12-24` en la dirección). El progreso se guarda al refrescar.
 
 Web: https://nandorro.github.io/Kreuzwortratsel/
 
 Prueba de datos: `node tests/test_datos.js`. Los textos del calendario están en `js/adviento_datos.js`
-(transcritos de fotos a mano; "[…]" marca lo que no se lee bien). Las puertas 21–24 no tienen texto todavía.
+(transcritos de fotos a mano; "[…]" marca lo que no se lee bien). Las puertas 21–24 son cuentos nuevos escritos para esas puertas (el 24, la historia de Jesús en el siglo XXI).
