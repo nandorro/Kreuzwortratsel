@@ -43,7 +43,7 @@ const Adviento = (() => {
       hechas.add(d); localStorage.setItem("kw_abiertas", JSON.stringify([...hechas])); localStorage.setItem("kw_puerta", d);
       el.querySelector(`.dia[data-d="${d}"]`).classList.add("abierta"); el.querySelector("#cont").textContent = `${hechas.size} / 24`;
       const G = (window.ADVIENTO_GRAM || {})[d] || { verbos: [], gram: [] };
-      papel.className = "papel " + h.color;
+      papel.className = "papel " + (h.color === "verde" ? "verde" : "rojo");
       papel.innerHTML = `<button class="cerrar" aria-label="Cerrar">✕</button><div class="cols">
         <div class="col-de"><div class="n">${d}</div>
           ${h.premio ? `<div class="premio">🏆 ${h.premio}</div>` : ""}${h.nuevo ? `<div class="premio nuevo">✨ Neue Geschichte für diese Tür · Cuento nuevo para esta puerta</div>` : ""}
