@@ -89,7 +89,7 @@ body{font-family:"Segoe UI",system-ui,-apple-system,sans-serif;color:var(--tinta
 .dia .num{pointer-events:none}
 .modal{position:fixed;inset:0;background:#000a;display:flex;align-items:center;justify-content:center;z-index:30;padding:14px}
 .modal[hidden]{display:none}
-.papel{position:relative;width:min(560px,100%);max-height:88vh;overflow:auto;border-radius:14px;padding:26px 22px 22px;color:#fff;box-shadow:0 12px 40px #000a;animation:abre .3s;border:3px solid var(--oro)}
+.papel{background:#b3202a;position:relative;width:min(560px,100%);max-height:88vh;overflow:auto;border-radius:14px;padding:26px 22px 22px;color:#fff;box-shadow:0 12px 40px #000a;animation:abre .3s;border:3px solid var(--oro)}
 @keyframes abre{from{transform:scale(.6) rotate(-4deg);opacity:0}}
 .papel.verde{background:#2a8a52}.papel.rojo{background:#b3202a}
 .papel .n{position:absolute;top:-2px;left:10px;font-family:Georgia,serif;font-size:3rem;color:var(--oro);opacity:.9}
