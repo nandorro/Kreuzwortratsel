@@ -1,0 +1,32 @@
+// Navegación por #/ : menú, #/cruci, #/adviento
+(function () {
+  const app = document.getElementById("app");
+  function menu() {
+    app.innerHTML = `
+      <header class="portada"><div class="estrella">✦</div><h1>Kreuzworträtsel</h1><p>Weihnachten · Alemán</p></header>
+      <a class="tarjeta" href="#/cruci"><span class="ico">🔤</span><span><b>1 · Kreuzworträtsel</b><br>
+        <small>Sopa de letras: encuentra 22 palabras de Navidad y descubre la frase escondida.</small></span></a>
+      <a class="tarjeta roja" href="#/adviento"><span class="ico">🎁</span><span><b>2 · Adventskalender</b><br>
+        <small>Diciembre en un calendario: toca un número y lee el microrrelato de detrás.</small></span></a>
+      <p class="pie">Frohe Weihnachten! 🎄</p>`;
+  }
+  function ruta() {
+    window.scrollTo(0, 0);
+    const h = location.hash.replace(/^#\/?/, "");
+    if (h === "cruci") Cruci.montar(app);
+    else if (h === "adviento") Adviento.montar(app);
+    else menu();
+  }
+  window.addEventListener("hashchange", ruta);
+  document.getElementById("btn-musica").onclick = () => Musica.alternar();
+  Musica.armar();
+  ruta();
+  // nieve decorativa (ligera)
+  const nieve = document.getElementById("nieve");
+  for (let i = 0; i < 26; i++) {
+    const s = document.createElement("i");
+    s.style.cssText = `left:${Math.random() * 100}%;animation-duration:${8 + Math.random() * 10}s;animation-delay:${-Math.random() * 14}s;font-size:${8 + Math.random() * 12}px;opacity:${0.3 + Math.random() * 0.5}`;
+    s.textContent = "❄"; nieve.append(s);
+  }
+  if ("serviceWorker" in navigator && location.protocol.startsWith("http")) navigator.serviceWorker.register("sw.js").catch(() => {});
+})();

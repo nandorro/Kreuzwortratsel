@@ -1,0 +1,38 @@
+<!DOCTYPE html><meta charset="utf-8"><body><iframe id="f" src="../index.html#/cruci" style="width:700px;height:1400px"></iframe>
+<pre id="out">...</pre>
+<script>
+const f = document.getElementById("f");
+f.onload = async () => {
+  const w = f.contentWindow, d = w.document, log = [];
+  const T = d.getElementById("tablero"); const rc = T.getBoundingClientRect(); const n = 17;
+  const ev = (type, r, c, id) => T.dispatchEvent(new w.PointerEvent(type, { bubbles: true, pointerId: 1, clientX: rc.left + (c + .5) * rc.width / n, clientY: rc.top + (r + .5) * rc.height / n }));
+  const data = w.CRUCI, filas = data.filas.map((x) => { const p = x.split("|"); return [...[...p[0]], ...p.slice(1)]; });
+  const DIRS = [[-1,-1],[-1,0],[-1,1],[0,-1],[0,1],[1,-1],[1,0],[1,1]];
+  let k = 0;
+  const palabras = data.palabras;
+  palabras.forEach((p, i) => {
+    const wd = [...p.replace(/ /g, "")]; let hit = null;
+    for (let r = 0; r < 17 && !hit; r++) for (let c = 0; c < 17 && !hit; c++) for (const [dr, dc] of DIRS) {
+      let pos = 0, rr = r, cc = c, ok = true, last;
+      while (pos < wd.length) { if (rr < 0 || cc < 0 || rr > 16 || cc > 16) { ok = false; break; } const t = filas[rr][cc]; if (t !== wd.slice(pos, pos + t.length).join("")) { ok = false; break; } last = [rr, cc]; pos += t.length; rr += dr; cc += dc; }
+      if (ok) { hit = [r, c, last[0], last[1]]; break; }
+    }
+    if (i % 2 === 0) { ev("pointerdown", hit[0], hit[1]); ev("pointermove", hit[2], hit[3]); ev("pointerup", hit[2], hit[3]); }
+    else { // letra a letra: toques sucesivos, en sentido inverso para probar también eso
+      const dr = Math.sign(hit[0] - hit[2]), dc = Math.sign(hit[1] - hit[3]); const len = Math.max(Math.abs(hit[0]-hit[2]), Math.abs(hit[1]-hit[3]));
+      for (let j = 0; j <= len; j++) { const r = hit[2] + dr * j, c = hit[3] + dc * j; ev("pointerdown", r, c); ev("pointerup", r, c); }
+    }
+  });
+  log.push("encontradas: " + d.getElementById("cont").textContent);
+  log.push("solucion abierta: " + !d.getElementById("solucion").classList.contains("cerrada"));
+  const sueltas = [...d.querySelectorAll(".cel.suelta")];
+  log.push("sueltas: " + sueltas.length);
+  // tocar las sueltas en orden inverso: deben ocupar su sitio igualmente
+  for (const c of sueltas.reverse()) { const i = +c.dataset.i; ev("pointerdown", Math.floor(i / 17), i % 17); }
+  await new Promise((r) => setTimeout(r, 1200));
+  const frase = [...d.querySelectorAll(".linea-frase")].map((l) => [...l.children].map((g) => g.textContent).join(" ")).join(" | ");
+  log.push("frase: " + frase);
+  log.push("usadas: " + d.querySelectorAll(".usada").length); log.push("fin visible: " + !d.getElementById("fin").hidden);
+  document.getElementById("out").textContent = "RESULTADO\n" + log.join("\n");
+};
+</script>
