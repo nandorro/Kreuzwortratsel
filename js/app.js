@@ -17,25 +17,26 @@
         <path d="M45 ${150 - alto - 3} v-6" stroke="#222" stroke-width="2"/>
         <g class="llama-v"><path d="M45 ${150 - alto - 44} q-14 24 0 40 q14 -16 0 -40z" fill="url(#v${i}l)"/><path d="M45 ${150 - alto - 28} q-6 14 0 22 q6 -8 0 -22z" fill="#fffbe2"/></g></svg>
       <b>${t1}</b><small>${t2}</small></a>`;
+  const OPC = [
+    ["cruci", "", "🔤", "1 · Kreuzworträtsel", "Finde 22 Wörter und lies den Satz.", "Encuentra 22 palabras y descubre la frase."],
+    ["adviento", "roja", "🎁", "2 · Adventskalender", "Jeden Tag eine neue Tür und eine Geschichte.", "Cada día una puerta nueva y un cuento."],
+    ["karaoke", "", "🎤", "3 · O Tannenbaum", "Singe mit: der Text leuchtet im Takt.", "Canta: la letra se ilumina al ritmo."],
+    ["heiligabend", "roja", "🦆", "4 · Heiligabend", "So feiert man Weihnachten in Deutschland.", "Así se celebra la Navidad en Alemania."],
+    ["silvester", "", "🥂", "5 · Silvester &amp; Neujahr", "Bleigießen, Essen und Glücksbringer.", "Plomo, comida y amuletos."],
+  ];
   function menu() {
+    app.className = "contenedor en-menu";
     app.innerHTML = `
-      <header class="portada"><div class="estrella">✦</div><h1>Kreuzworträtsel</h1><p>Weihnachten · Alemán</p></header>
-      <nav class="velas" aria-label="Adventskerzen">${VELAS.map(vela).join("")}</nav>
-      <p class="velas-t">Tippe auf eine Kerze · Toca una vela</p>
-      <a class="tarjeta" href="#/cruci"><span class="ico">🔤</span><span><b>1 · Kreuzworträtsel</b><br>
-        <small>Sopa de letras: encuentra 22 palabras de Navidad y descubre la frase escondida.</small></span></a>
-      <a class="tarjeta roja" href="#/adviento"><span class="ico">🎁</span><span><b>2 · Adventskalender</b><br>
-        <small>Diciembre en un calendario: cada día se abre una puerta nueva con un cuento. El 24, la historia de Jesús.</small></span></a>
-      <a class="tarjeta" href="#/karaoke"><span class="ico">🎤</span><span><b>3 · O Tannenbaum</b><br>
-        <small>Karaoke: el árbol se ilumina, la letra se enciende al ritmo de la melodía y al lado tienes la traducción.</small></span></a>
-      <a class="tarjeta roja" href="#/heiligabend"><span class="ico">🦆</span><span><b>4 · Heiligabend</b><br>
-        <small>Nochebuena y Navidad en Alemania: la cena, la entrega de regalos y las tradiciones, con texto, traducción y gramática.</small></span></a>
-      <a class="tarjeta" href="#/silvester"><span class="ico">🥂</span><span><b>5 · Silvester &amp; Neujahr</b><br>
-        <small>Nochevieja y Año Nuevo: el plomo (Bleigießen), la cena, los amuletos y el vocabulario.</small></span></a>
-      <p class="pie">Frohe Weihnachten! 🎄</p>`;
+      <div class="menu-vp">
+        <div class="fila fila-top">${vela(VELAS[0], 0)}
+          <header class="portada"><div class="estrella">✦</div><h1>Kreuzworträtsel</h1><p>Weihnachten · Alemán</p></header>${vela(VELAS[1], 1)}</div>
+        <div class="opciones">${OPC.map(([id, cl, ico, t, de, es]) => `<a class="tarjeta ${cl}" href="#/${id}"><span class="ico">${ico}</span><span><b>${t}</b>
+          <span class="de">${de}</span><small class="es">${es}</small></span></a>`).join("")}</div>
+        <div class="fila fila-bot">${vela(VELAS[2], 2)}<p class="pie">Frohe Weihnachten! 🎄<br><small>Tippe auf eine Kerze · Toca una vela</small></p>${vela(VELAS[3], 3)}</div>
+      </div>`;
   }
   function ruta() {
-    window.scrollTo(0, 0);
+    window.scrollTo(0, 0); app.className = "contenedor";
     if (location.hash === "" && localStorage.getItem("kw_seccion")) location.replace("#/" + localStorage.getItem("kw_seccion"));
     const h = location.hash.replace(/^#\/?/, "");
     if (h === "cruci" || h === "adviento" || h === "karaoke" || TEMAS_RUTA.includes(h)) localStorage.setItem("kw_seccion", h); else localStorage.removeItem("kw_seccion");
