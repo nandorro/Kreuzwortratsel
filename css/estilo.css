@@ -130,11 +130,11 @@ body{font-family:"Segoe UI",system-ui,-apple-system,sans-serif;color:var(--tinta
 .tabs{display:inline-flex;gap:4px}.tabs button{width:34px;height:34px;border-radius:50%;border:2px solid var(--oro);background:transparent;color:#fff;font-weight:700;cursor:pointer}
 .tabs button.act{background:var(--oro);color:#3a2a00}
 .kara{display:grid;gap:14px;grid-template-columns:minmax(0,1fr);align-items:start}
-@media (min-width:820px){.kara{grid-template-columns:minmax(0,300px) minmax(0,1fr)}.kara-arbol{position:sticky;top:12px}}
+@media (min-width:820px){.kara{grid-template-columns:minmax(0,360px) minmax(0,1fr)}.kara-arbol{position:sticky;top:12px}}
 .arbol{width:100%;max-height:36vh;display:block;margin:0 auto}
 @media (min-width:820px){.arbol{max-height:none}}
-.luz{opacity:.35;transition:opacity .12s,filter .12s}.luz.on{opacity:1;filter:drop-shadow(0 0 7px #fff)}
-#estrella{transition:transform .15s,filter .15s;transform-origin:100px 32px}#estrella.on{transform:scale(1.25);filter:drop-shadow(0 0 12px #ffd84d)}
+.luz{opacity:.7;transition:opacity .12s,filter .12s}.luz.on{opacity:1;filter:drop-shadow(0 0 7px #fff)}
+#estrella{transition:transform .15s,filter .15s;transform-box:fill-box;transform-origin:center}#estrella.on{transform:scale(1.25);filter:drop-shadow(0 0 12px #ffd84d)}
 .kara-letra{background:#0a3520b3;border:2px solid var(--oro);border-radius:14px;padding:10px 12px}
 .kl{display:grid;grid-template-columns:1.25fr 1fr;gap:12px;align-items:baseline;padding:7px 4px;border-bottom:1px dashed #f2c14e44;transition:background .2s}
 .kl:last-child{border-bottom:0}.kl.fila-act{background:#ffffff14;border-radius:8px}
