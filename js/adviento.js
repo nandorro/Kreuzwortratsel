@@ -30,7 +30,7 @@ const Adviento = (() => {
         hechas.add(d); localStorage.setItem("kw_abiertas", JSON.stringify([...hechas])); b.classList.add("abierta");
         papel.className = "papel " + h.color;
         papel.innerHTML = `<button class="cerrar" aria-label="Cerrar">✕</button><div class="n">${d}</div>
-          ${h.premio ? `<div class="premio">🏆 ${h.premio}</div>` : ""}<h3>${h.titulo}</h3>${h.texto.map((p) => `<p>${p}</p>`).join("")}`;
+          ${h.premio ? `<div class="premio">🏆 ${h.premio}</div>` : ""}${h.titulo ? `<h3>${h.titulo}</h3>` : ""}${h.texto.map((p) => `<p>${p}</p>`).join("")}`;
       } else {
         papel.className = "papel verde";
         papel.innerHTML = `<button class="cerrar" aria-label="Cerrar">✕</button><div class="n">${d}</div><h3>Diese Tür bleibt noch zu 🎁</h3><p>Hinter diesem Türchen gibt es noch nichts zu lesen.</p>`;
