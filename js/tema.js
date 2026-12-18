@@ -17,14 +17,20 @@ const Tema = (() => {
           <div class="acciones t-botones">
             <button class="btn pq" id="t-tr">🌐 Übersetzung · Traducción</button>
             <button class="btn pq" id="t-gr">📖 Grammatik · Gramática</button>
-            <button class="btn pq" id="t-vo">🔤 Wortschatz · Vocabulario</button></div></div>
+            <button class="btn pq" id="t-vo">🔤 Wortschatz · Vocabulario</button>${id === "kerze4" ? `<button class="btn pq dulc" id="t-du">🍬 Typische Weihnachtssüßigkeiten · Dulces típicos</button>` : ""}</div></div>
         <div class="t-lado">
           <aside class="es-t panel-t" id="p-tr" hidden><h4>🌐 Traducción</h4>${T.es.map((p) => `<p>${p}</p>`).join("")}</aside>
           <aside class="es-t panel-t" id="p-gr" hidden><h4>📖 Verbos de este texto</h4>${verbos}<h4>Gramática principal</h4><ul>${T.gram.map((x) => `<li>${x}</li>`).join("")}</ul></aside>
           <aside class="es-t panel-t" id="p-vo" hidden><h4>🔤 Wortschatz</h4><div class="tabla-v"><table><thead><tr><th>Deutsch</th><th>Español</th></tr></thead><tbody>${
             T.vocab.map((r) => `<tr><td><b>${r[0]}</b></td><td>${r[1]}</td></tr>`).join("")}</tbody></table></div>${figuras}</aside>
         </div>
-      </div>`;
+      </div>${id === "kerze4" && window.DULCES ? `<section class="dulces" id="p-du" hidden><h3>🍬 Typische Weihnachtssüßigkeiten</h3><p class="nota">Fotos: Wikimedia Commons (Autor y licencia bajo cada foto).</p><div class="d-rejilla">${
+        window.DULCES.map((d) => `<figure class="d-card"><img src="img/dulces/${d.k}.jpg" alt="${d.de}" loading="lazy"><figcaption><h4>${d.de}</h4><div class="d-es">${d.es}</div><p>${d.txt}</p><p class="d-tr">${d.tr}</p><small>📷 <a href="${d.pag}" target="_blank" rel="noopener">${d.autor}</a> · ${d.lic}</small></figcaption></figure>`).join("")}</div></section>` : ""}`;
+    const bd = el.querySelector("#t-du");
+    if (bd) bd.onclick = () => {
+      const p = el.querySelector("#p-du"), si = p.hidden; p.hidden = !si; bd.classList.toggle("activo", si); Victoria.pulsar(bd, si);
+      if (si) p.scrollIntoView({ behavior: "smooth", block: "start" });
+    };
     el.querySelector("#atras").onclick = () => { location.hash = "#/" + (T.volver || ""); };
     ["tr", "gr", "vo"].forEach((k, i) => {
       const b = el.querySelector("#t-" + k), p = el.querySelector("#p-" + k);

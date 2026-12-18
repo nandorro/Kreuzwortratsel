@@ -253,3 +253,19 @@ body{font-family:"Segoe UI",system-ui,-apple-system,sans-serif;color:var(--tinta
 .btn.viejo.abierto{background:linear-gradient(135deg,#fff8ea,#ffe0a0);color:#5a0e14;border:2px solid var(--oro);animation:th-in .7s cubic-bezier(.2,1.4,.4,1)}
 .btn.viejo:disabled{cursor:not-allowed}
 .en-menu .portada h1{hyphens:manual;overflow-wrap:break-word;line-height:1.05;font-size:clamp(1rem,4.6vw,2.1rem)}.en-menu .portada{min-width:0;text-align:center}
+
+/* Galería de dulces (kerze4) */
+.dulces{margin:18px auto 30px;max-width:1100px;padding:0 6px}
+.dulces[hidden]{display:none}
+.dulces h3{font-family:Georgia,serif;color:#ffe9b0;text-align:center;margin:.3em 0}
+.dulces>.nota{text-align:center;color:#f3d9a6;font-size:.85rem}
+.d-rejilla{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px;margin-top:12px}
+.d-card{margin:0;background:#fff8ea;color:#000;border-radius:12px;overflow:hidden;box-shadow:0 4px 14px rgba(0,0,0,.35)}
+.d-card img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover;background:#e8d9b8}
+.d-card figcaption{padding:10px 12px 12px;text-align:left}
+.d-card h4{margin:0;font-family:Georgia,serif;color:#8a1c1c;font-size:1.15rem}
+.d-es{font-size:.8rem;color:#555;margin-bottom:.4em}
+.d-card p{margin:.35em 0;font-size:.95rem;color:#000;line-height:1.4}
+.d-card .d-tr{font-size:.85rem;color:#333;border-top:1px dashed #c9b27c;padding-top:.4em}
+.d-card small{display:block;margin-top:.4em;font-size:.72rem;color:#555}.d-card small a{color:#0f4d2e}
+.btn.dulc.activo{outline:2px solid #ffe9b0}

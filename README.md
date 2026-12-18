@@ -29,3 +29,6 @@ Menú con 4 velas de Adviento animadas (kerze1–4: Adventskranz, Nikolaus/Kramp
 
 ## Karaoke: enchufe y árboles antiguos
 Al pulsar Cantar el árbol se enchufa (cable por debajo hasta la toma) y se encienden las luces. Al terminar las 3 estrofas se desbloquea (kw_arbol_ok) el botón «Die alten Weihnachtsbäume» (js/temas2.js, js/ilus3.js) con la historia de las velas en los árboles, con traducción, gramática y vocabulario.
+
+## Dulces típicos (4.ª vela)
+En la página de la 4.ª vela (Weihnachtsmärkte) el botón «Typische Weihnachtssüßigkeiten» abre una galería con 10 dulces (`js/dulces.js`): foto real, nombre, explicación en alemán y español. Las fotos están en `img/dulces/` y proceden de Wikimedia Commons; autor, licencia y enlace aparecen bajo cada foto.
