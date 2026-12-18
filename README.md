@@ -32,3 +32,6 @@ Al pulsar Cantar el árbol se enchufa (cable por debajo hasta la toma) y se enci
 
 ## Dulces típicos (4.ª vela)
 En la página de la 4.ª vela (Weihnachtsmärkte) el botón «Typische Weihnachtssüßigkeiten» abre una galería con 10 dulces (`js/dulces.js`): foto real, nombre, explicación en alemán y español. Las fotos están en `img/dulces/` y proceden de Wikimedia Commons; autor, licencia y enlace aparecen bajo cada foto.
+
+## Weihnachtskalender (a partir del 25.12.)
+Desde el 25 de diciembre de 2026 la opción 2 pasa a llamarse «Weihnachtskalender» (menú y página) y cambia a colores oro y plata. Tiene 13 puertas (25.12.–6.1.) con candado salvo la del día; cada una abre un cuento famoso de Navidad/invierno en alemán B2 con botones Übersetzung y Wortschatz (`js/navidad_datos.js`, lógica en `montarNav` de `js/adviento.js`). Para probar otro día: `?hoy=2026-12-27`. Son recreaciones propias, no textos originales. La versión Python de Deutschavi incrusta esta web, así que lo recibe sin cambios.

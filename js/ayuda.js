@@ -36,6 +36,20 @@ const Ayuda = (() => {
         "¿Necesitas ayuda? Toca «🌐 Traducción». Verás el cuento en español, los verbos y la gramática principal."],
     },
   };
+  T.navidad = {
+    de: ["So geht es:",
+      "1. Das ist der Weihnachtskalender vom 25. Dezember bis zum 6. Januar.",
+      "2. Nur die Tür von heute ist offen. Alle anderen haben ein Schloss 🔒.",
+      "3. Tippe auf die Zahl von heute. Dann liest du eine berühmte Weihnachtsgeschichte.",
+      "4. Tippe auf „🌐 Übersetzung“ für die spanische Fassung und auf „🔤 Wortschatz“ für die Wörter (Niveau B2).",
+      "5. Gelesene Türen bleiben offen. Das Programm merkt sich das."],
+    es: ["Cómo funciona:",
+      "1. Este es el calendario de Navidad, del 25 de diciembre al 6 de enero.",
+      "2. Solo está abierta la puerta de hoy. Todas las demás tienen candado 🔒.",
+      "3. Toca el número de hoy. Leerás un cuento famoso de Navidad.",
+      "4. Toca «🌐 Traducción» para ver la versión en español y «🔤 Vocabulario» para las palabras (nivel B2).",
+      "5. Las puertas leídas quedan abiertas. La aplicación lo recuerda."],
+  };
   T.karaoke = {
     de: ["So geht es:",
       "1. Tippe auf „Singen“.",

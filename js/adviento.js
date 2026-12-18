@@ -9,7 +9,92 @@ const Adviento = (() => {
   }
   const llegado = (d) => hoy() >= new Date(2026, 11, d);
 
+  // A partir del 25 de diciembre de 2026 el calendario pasa a ser el Weihnachtskalender (25.12.–6.1.)
+  const esNavidad = () => hoy() >= new Date(2026, 11, 25);
+  const mismoDia = (a, b) => a.getFullYear() === b.getFullYear() && a.getMonth() === b.getMonth() && a.getDate() === b.getDate();
+
+  function montarNav(el) {
+    const N = window.NAVIDAD, K = (x) => "kw_nav_" + x;
+    const lee = () => { try { return JSON.parse(localStorage.getItem(K("abiertas"))) || []; } catch (_) { return []; } };
+    const hechas = new Set(lee()), ahora = hoy();
+    const fecha = (n) => new Date(2026, 11, N[n].d + (N[n].m === 1 ? 31 : 0), 12);
+    const vigente = (n) => mismoDia(fecha(n), ahora);
+    let cel = `<span class="hueco"></span>`.repeat(4); // el 25.12.2026 es viernes
+    N.forEach((h, n) => {
+      const cerrada = !vigente(n);
+      cel += `<button class="dia puerta ${cerrada ? "cerrada" : "vigente"} ${hechas.has(n) ? "abierta" : ""}" data-n="${n}">
+        <span class="num">${h.d}</span>${h.m === 1 ? '<span class="mes-j">Jan</span>' : ""}${cerrada ? '<span class="cand">🔒</span>' : ""}</button>`;
+    });
+    el.classList.add("nav-cal");
+    el.innerHTML = `
+      <div class="barra"><button class="atras" id="atras">← Menü</button><h2>Weihnachtskalender</h2>
+        <button class="ico-btn" id="b-ayuda" title="Anleitung / Instrucciones">❓</button><span class="cont" id="cont">${hechas.size} / ${N.length}</span></div>
+      <p class="instr">25. Dezember – 6. Januar · Nur die Tür von heute ist offen. Solo está abierta la puerta de hoy.</p>
+      <div class="fin-cal" id="fin-cal" hidden>🎉 <b>Alle Türen geöffnet! Frohe Weihnachten!</b> · ¡Todas las puertas abiertas!</div>
+      <div class="acciones"><button class="btn pq claro" id="b-anleitung">❓ Anleitung · Instrucciones</button><button class="btn pq reset" id="b-reset">↺ Reset</button></div>
+      <div class="mes"><div class="semana">${["Mo", "Di", "Mi", "Do", "Fr", "Sa", "So"].map((x) => `<b>${x}</b>`).join("")}</div>
+        <div class="dias">${cel}</div></div>
+      <div class="modal" id="modal" hidden><div class="papel" id="papel" role="dialog" aria-modal="true"></div></div>`;
+    el.querySelector("#atras").onclick = () => { location.hash = "#/"; };
+    el.querySelector("#b-ayuda").onclick = el.querySelector("#b-anleitung").onclick = () => Ayuda.abrir("navidad");
+    el.querySelector("#b-reset").onclick = () => {
+      if (!confirm("Alle Türen wieder schließen? · ¿Cerrar todas las puertas y empezar de nuevo?")) return;
+      ["abiertas", "puerta", "tr", "vo", "fin"].forEach((k) => localStorage.removeItem(K(k))); montar(el);
+    };
+    const modal = el.querySelector("#modal"), papel = el.querySelector("#papel");
+    const cerrar = () => { modal.hidden = true; localStorage.removeItem(K("puerta")); };
+    modal.addEventListener("pointerdown", (e) => { if (e.target === modal) cerrar(); });
+    document.onkeydown = (e) => { if (e.key === "Escape") cerrar(); };
+    const fin = () => { if (hechas.size === N.length) el.querySelector("#fin-cal").hidden = false; };
+
+    function abrir(n) {
+      const h = N[n], f = `${h.d}. ${h.m === 1 ? "Januar" : "Dezember"}`;
+      if (!vigente(n)) {
+        const pasado = fecha(n) < ahora;
+        papel.className = "papel plata";
+        papel.innerHTML = `<button class="cerrar" aria-label="Cerrar">✕</button><h3>${pasado ? "Schon vorbei! 🔒" : "Noch nicht! 🔒"}</h3>
+          <p>${pasado ? `Diese Tür war nur am <b>${f}</b> offen.` : `Diese Tür ist am <b>${f}</b> offen. Komm dann wieder!`}</p>
+          <p class="es-t">${pasado ? "Esta puerta solo se abría ese día." : "Esta puerta se abre ese día. ¡Vuelve entonces!"}</p>`;
+        papel.querySelector(".cerrar").onclick = cerrar; modal.hidden = false; return;
+      }
+      hechas.add(n); localStorage.setItem(K("abiertas"), JSON.stringify([...hechas])); localStorage.setItem(K("puerta"), n);
+      el.querySelector(`.dia[data-n="${n}"]`).classList.add("abierta"); el.querySelector("#cont").textContent = `${hechas.size} / ${N.length}`;
+      papel.className = "papel " + (h.color === "verde" ? "oro" : "plata");
+      papel.innerHTML = `<button class="cerrar" aria-label="Cerrar">✕</button><div class="cols">
+        <div class="col-de">
+          <div class="dnum"><span>${h.d}</span> ${f}</div>
+          <h3>${h.titulo}</h3><p class="autor">${h.autor}</p>${h.texto.map((x) => `<p>${x}</p>`).join("")}
+          <div class="acciones"><button class="btn pq" id="b-tr">🌐 Übersetzung · Traducción</button>
+            <button class="btn pq" id="b-vo">🔤 Wortschatz · Vocabulario</button></div></div>
+        <aside class="es-t" id="es-t" hidden>
+          <div id="s-tr" hidden><h4>🇪🇸 Traducción</h4>${h.es.map((x) => `<p>${x}</p>`).join("")}</div>
+          <div id="s-vo" hidden><h4>🔤 Wortschatz · B2</h4><div class="tabla-v"><table><thead><tr><th>Deutsch</th><th>Español</th></tr></thead><tbody>${
+            h.vocab.map((r) => `<tr><td><b>${r[0]}</b></td><td>${r[1]}</td></tr>`).join("")}</tbody></table></div></div>
+        </aside></div>`;
+      papel.querySelector(".cerrar").onclick = cerrar;
+      const t = papel.querySelector("#es-t");
+      const refresco = () => { const v = !papel.querySelector("#s-tr").hidden || !papel.querySelector("#s-vo").hidden; t.hidden = !v; papel.classList.toggle("con-es", v); };
+      ["tr", "vo"].forEach((k) => {
+        const b = papel.querySelector("#b-" + k), s = papel.querySelector("#s-" + k);
+        const poner = (si) => { s.hidden = !si; b.classList.toggle("activo", si); localStorage.setItem(K(k), si ? "1" : "0"); refresco(); };
+        poner(localStorage.getItem(K(k)) === "1");
+        b.onclick = () => { const si = s.hidden; poner(si); Victoria.pulsar(b, si); };
+      });
+      papel.scrollTop = 0; modal.hidden = false;
+      if (hechas.size === N.length) {
+        fin();
+        if (!localStorage.getItem(K("fin"))) { localStorage.setItem(K("fin"), "1"); Victoria.lanzar(); Musica.victoria(); }
+      }
+    }
+    fin();
+    el.querySelectorAll(".puerta").forEach((b) => b.onclick = () => { Musica.puerta(vigente(+b.dataset.n)); abrir(+b.dataset.n); });
+    const ult = localStorage.getItem(K("puerta"));
+    if (ult !== null && vigente(+ult)) abrir(+ult);
+  }
+
   function montar(el) {
+    el.classList.remove("nav-cal");
+    if (esNavidad()) return montarNav(el);
     const hechas = new Set(abiertas());
     let cel = `<span class="hueco"></span>`; // el 1 de diciembre de 2026 es martes
     for (let d = 1; d <= 31; d++) {
@@ -79,5 +164,5 @@ const Adviento = (() => {
     const ultima = +localStorage.getItem("kw_puerta"); // tras refrescar, se vuelve a la puerta que estaba abierta
     if (ultima && llegado(ultima)) abrir(ultima);
   }
-  return { montar };
+  return { montar, esNavidad };
 })();

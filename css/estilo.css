@@ -269,3 +269,26 @@ body{font-family:"Segoe UI",system-ui,-apple-system,sans-serif;color:var(--tinta
 .d-card .d-tr{font-size:.85rem;color:#333;border-top:1px dashed #c9b27c;padding-top:.4em}
 .d-card small{display:block;margin-top:.4em;font-size:.72rem;color:#555}.d-card small a{color:#0f4d2e}
 .btn.dulc.activo{outline:2px solid #ffe9b0}
+
+/* Weihnachtskalender (a partir del 25.12.): oro y plata */
+.tarjeta.plata{background:linear-gradient(135deg,#f7f1d6,#d7b24a 45%,#c3c8d0);color:#2b2118}
+.tarjeta.plata .es{color:#3a2f1a}
+.nav-cal .mes{border-color:#c0c5ce;background:#fffdf5}
+.nav-cal .semana b{color:#8a6a12}
+.nav-cal .dia.puerta{color:#2b2118;background:linear-gradient(135deg,#f6dc7e,#c9981f);box-shadow:0 3px 0 #8a6a12}
+.nav-cal .dia.puerta:nth-child(even){background:linear-gradient(135deg,#f1f3f6,#a9b0bb);box-shadow:0 3px 0 #6f7682}
+.nav-cal .dia.cerrada{filter:saturate(.5) brightness(.93)}
+.nav-cal .dia.vigente{outline:3px solid #fff;animation:pulso 1.6s ease-in-out infinite}
+.nav-cal .dia.abierta{background:#e9dfc4!important}
+.dia .mes-j{position:absolute;left:5px;bottom:2px;font-size:.42em;font-weight:700}
+@keyframes pulso{50%{box-shadow:0 0 0 6px #f2c14e88}}
+.papel.oro{background:linear-gradient(160deg,#f6dc7e,#d3a52d);color:#2b2118;border-color:#fff3b8}
+.papel.plata{background:linear-gradient(160deg,#f4f5f8,#aeb5c0);color:#2b2118;border-color:#fff3b8}
+.papel.oro h3,.papel.plata h3,.papel.oro .dnum,.papel.plata .dnum{color:#5a3f06}
+.papel.oro .dnum span,.papel.plata .dnum span{background:#5a3f06;color:#fff3b8}
+.papel .autor{text-align:center;font-style:italic;font-size:.85rem;margin:-.4em 0 .6em;opacity:.8}
+.papel.oro .cerrar,.papel.plata .cerrar{color:#2b2118}
+.nav-cal .dia .cand{top:3px;bottom:auto}
+.nav-cal .papel .btn.pq{background:linear-gradient(#f4f5f8,#aeb5c0);color:#2b2118;border:2px solid #8a6a12;box-shadow:0 3px 0 #6f7682}
+.nav-cal .papel .btn.pq.activo{background:linear-gradient(#f6dc7e,#c9981f);box-shadow:0 1px 0 #8a6a12;transform:translateY(2px)}
+.nav-cal .papel .tabla-v th{background:#8a6a12}.nav-cal .papel .es-t h4{color:#6b4e0a}

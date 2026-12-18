@@ -19,7 +19,9 @@
       <b>${t1}</b><small>${t2}</small></a>`;
   const OPC = [
     ["cruci", "", "🔤", "1 · Buchstabensuppe", "Finde 22 Wörter und lies den Satz.", "Encuentra 22 palabras y descubre la frase."],
-    ["adviento", "roja", "🎁", "2 · Adventskalender", "Jeden Tag eine neue Tür und eine Geschichte.", "Cada día una puerta nueva y un cuento."],
+    Adviento.esNavidad()
+      ? ["adviento", "plata", "🎁", "2 · Weihnachtskalender", "Vom 25. Dezember bis 6. Januar: jeden Tag eine berühmte Geschichte.", "Del 25 de diciembre al 6 de enero: cada día un cuento famoso."]
+      : ["adviento", "roja", "🎁", "2 · Adventskalender", "Jeden Tag eine neue Tür und eine Geschichte.", "Cada día una puerta nueva y un cuento."],
     ["karaoke", "", "🎤", "3 · O Tannenbaum", "Singe mit: der Text leuchtet im Takt.", "Canta: la letra se ilumina al ritmo."],
     ["heiligabend", "roja", "🦆", "4 · Heiligabend", "So feiert man Weihnachten in Deutschland.", "Así se celebra la Navidad en Alemania."],
     ["silvester", "", "🥂", "5 · Silvester &amp; Neujahr", "Bleigießen, Essen und Glücksbringer.", "Plomo, comida y amuletos."],
